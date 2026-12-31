@@ -44,11 +44,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .words h1{font-size:66px}.words p{font-size:20px;margin:22px 0 34px}
 .langs{position:absolute;left:90px;bottom:60px;display:flex;gap:18px;font-size:15px}
 .langs button{opacity:.8;padding:6px 0}.langs [aria-pressed=true]{opacity:1;font-family:PlusJakartaSans_800ExtraBold,system-ui}
-.live{position:absolute;left:920px;top:150px;width:320px;background:#0B1512;border-radius:43px;padding:8px}
-.glass{position:relative;width:304px;height:658px;border-radius:36px;overflow:hidden;background:var(--paper)}
+.live{position:absolute;left:913px;top:170px;width:334px;background:#0B1512;border-radius:45px;padding:8px}
+/* a pale line and a shadow lift the phone off the rug */
+.live,.mob .ph{box-shadow:0 0 0 3px var(--paper),0 24px 50px rgba(10,20,20,.45)}
+.glass{position:relative;width:318px;height:688px;border-radius:37px;overflow:hidden;background:var(--paper)}
 .glass img,.glass iframe{position:absolute;left:0;top:0;border:0}
 .glass img{width:100%;height:100%;object-fit:cover;object-position:top}
-.glass iframe{width:390px;height:844px;transform:scale(.7795);transform-origin:0 0;opacity:0;transition:opacity .25s}
+.glass iframe{width:390px;height:844px;transform:scale(.8154);transform-origin:0 0;opacity:0;transition:opacity .25s}
 .glass.up iframe{opacity:1}
 
 #all{padding:80px 0 56px}
@@ -98,7 +100,7 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
   <div class="desk">
     <div class="shade"></div>
     <div class="stage">
-      <svg class="door" viewBox="0 0 1440 900" aria-hidden="true"><path d="M813 2070V420C718 244 957 94 1080 36C1203 94 1442 244 1347 420V2070Z" fill="#9AF03A"/><path d="M827 2070V420C732 244 957 108 1080 54C1203 108 1428 244 1333 420V2070Z" fill="#0F3D2E"/><path d="M839 2070V420C744 244 957 120 1080 70C1203 120 1416 244 1321 420V2070Z" fill="#F7F5EF"/></svg>
+      <svg class="door" viewBox="0 0 1440 900" aria-hidden="true"><pattern id="rug" patternUnits="userSpaceOnUse" x="852" y="20" width="360" height="228"><image href="rug.webp" width="360" height="228"/></pattern><path d="M813 2044V394C718 218 957 68 1080 10C1203 68 1442 218 1347 394V2044Z" fill="#9AF03A"/><path d="M827 2044V394C732 218 957 82 1080 28C1203 82 1428 218 1333 394V2044Z" fill="#0F3D2E"/><path d="M839 2044V394C744 218 957 94 1080 44C1203 94 1416 218 1321 394V2044Z" fill="url(#rug)"/></svg>
       <img class="logo" src="logo.png" alt="Rahma Delivery, humanitarian aid" width="1145" height="486">
       <div class="words" data-dir><h1 data-t="title"></h1><p data-t="intro"></p><div class="tabs"></div></div>
       <div class="langs"><button data-l="en">English</button><button data-l="fr">Français</button><button data-l="ar" lang="ar">العربية</button></div>
@@ -107,7 +109,7 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
   </div>
   <!-- phone -->
   <div class="mob">
-    <div class="stage"><svg class="door" viewBox="0 0 390 650" aria-hidden="true"><path d="M45 1496V284C-6 189 129 102 195 69C261 102 396 189 345 284V1496Z" fill="#9AF03A"/><path d="M56 1496V284C5 189 129 113 195 84C261 113 385 189 334 284V1496Z" fill="#0F3D2E"/><path d="M66 1496V284C15 189 129 123 195 96C261 123 375 189 324 284V1496Z" fill="#F7F5EF"/></svg><span class="ph"><img src="shots/donor-home.webp" alt="" width="390" height="844"></span></div>
+    <div class="stage"><svg class="door" viewBox="0 0 390 650" aria-hidden="true"><pattern id="rug2" patternUnits="userSpaceOnUse" x="58.2" y="82" width="216" height="136.8"><image href="rug.webp" width="216" height="136.8"/></pattern><path d="M45 1496V284C-6 189 129 102 195 69C261 102 396 189 345 284V1496Z" fill="#9AF03A"/><path d="M56 1496V284C5 189 129 113 195 84C261 113 385 189 334 284V1496Z" fill="#0F3D2E"/><path d="M66 1496V284C15 189 129 123 195 96C261 123 375 189 324 284V1496Z" fill="url(#rug2)"/></svg><span class="ph"><img src="shots/donor-home.webp" alt="" width="390" height="844"></span></div>
     <div class="top"><img src="logo.png" alt="Rahma Delivery, humanitarian aid" width="1145" height="486"><select aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option></select></div>
     <div class="sheet" data-dir><h1 data-t="title"></h1><button class="btn" id="try"><span data-t="begin"></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div>
   </div>
