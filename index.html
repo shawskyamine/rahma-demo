@@ -38,11 +38,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* a soft shade, so the words stay easy to read on the tiles */
 .shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(15,50,40,.6) 0,rgba(15,50,40,.5) 38%,rgba(15,50,40,0) 58%)}
 .stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;margin:-450px 0 0 -720px;transform:scale(var(--s))}
-.door{position:absolute;inset:0;overflow:visible}
+.door{position:absolute;inset:0;overflow:visible;pointer-events:none}
 .logo{position:absolute;left:90px;top:52px;width:150px;height:auto}
-.words{position:absolute;left:90px;top:228px;width:620px}
-.words h1{font-size:66px}.words p{font-size:20px;margin:22px 0 34px}
-.langs{position:absolute;left:90px;bottom:60px;display:flex;gap:18px;font-size:15px}
+.words{position:absolute;left:90px;top:190px;width:640px}
+.words h1{font-size:66px}.words p{font-size:20px;line-height:1.4;margin-top:20px;max-width:580px;text-wrap:balance}
+.langs{position:absolute;left:90px;bottom:36px;display:flex;gap:18px;font-size:15px}
 .langs button{opacity:.8;padding:6px 0}.langs [aria-pressed=true]{opacity:1;font-family:PlusJakartaSans_800ExtraBold,system-ui}
 .live{position:absolute;left:913px;top:170px;width:334px;background:#0B1512;border-radius:45px;padding:8px}
 /* a pale line and a shadow lift the phone off the rug */
@@ -52,6 +52,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .glass img{width:100%;height:100%;object-fit:cover;object-position:top}
 .glass iframe{width:390px;height:844px;transform:scale(.8154);transform-origin:0 0;opacity:0;transition:opacity .25s}
 .glass.up iframe{opacity:1}
+
+/* the road from the donor to the door: a stop for each person, and the scooter on the chosen one */
+.road,.road svg{position:absolute;inset:0;overflow:visible}.road svg{pointer-events:none}
+.stop{position:absolute;color:#fff}
+.stop i{position:absolute;left:50%;top:0;width:38px;height:38px;margin:-19px;border-radius:50%;background:var(--paper);border:6px solid #0B2A21;transition:background .4s,scale .25s}
+.stop b{display:block;font-size:17px;line-height:1.3;padding:14px 22px;border-radius:30px;background:var(--deep);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28);white-space:nowrap;transition:background .4s,color .4s}
+.stop:hover i{scale:1.18}.stop[aria-pressed=true] i{background:var(--lime)}
+.desk .stop{translate:-50% 0;padding-top:var(--drop)}.desk .stop[aria-pressed=true] b{background:var(--lime);color:var(--deep);box-shadow:none}
+.rider{position:absolute;left:0;top:0;width:118px;pointer-events:none}
+.rider img{display:block;width:100%;height:auto}.rider img+img{position:absolute;left:0;top:0;visibility:hidden}
+.rider.go-on img{visibility:hidden}.rider.go-on img+img{visibility:visible}
+.rider.west img{transform:scaleX(-1)}
 
 #all{padding:80px 0 56px}
 .wrap{max-width:1340px;margin:0 auto;padding:0 40px}
@@ -90,7 +102,17 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
   .top img{width:104px;height:auto}
   .top select{font:15px PlusJakartaSans_800ExtraBold,system-ui;color:#fff;background:var(--deep);border:0;border-radius:22px;height:44px;padding:0 14px}
   .sheet{position:absolute;left:0;right:0;bottom:0;padding:64px 24px calc(26px + env(safe-area-inset-bottom));background:linear-gradient(rgba(15,50,40,0),rgba(15,50,40,.94) 58px)}
-  .sheet h1{font-size:33px;max-width:420px}.sheet .btn{width:100%;margin-top:18px}
+  .sheet h1{font-size:33px;max-width:420px}
+  .mob .ph{padding:0;border:0}
+  .mob .road{position:relative;inset:auto;height:142px;margin-top:4px;direction:ltr}
+  .lane{position:absolute;left:6px;right:6px;top:78px;height:32px;border-radius:16px;background:#0B2A21;box-shadow:0 0 0 3px #E2E6DF}
+  .lane::before{content:"";position:absolute;left:22px;right:22px;top:15px;height:3px;background:repeating-linear-gradient(90deg,var(--paper) 0 10px,transparent 10px 20px)}
+  .mob .stop,.mob .rider{left:calc(28px + var(--k)*(100% - 56px)/3);translate:-50% 0}
+  .mob .stop{top:94px;padding-top:26px;min-width:64px}
+  .mob .stop i{width:30px;height:30px;margin:-15px;border-width:5px}
+  .mob .stop b{font-size:min(14px,3.6vw);padding:0;background:none;box-shadow:none}.mob .stop[aria-pressed=true] b{color:var(--lime)}
+  .mob .stop::before{content:"";position:absolute;inset:-34px -6px -10px}
+  .mob .rider{top:15px;width:66px;transition:left .7s cubic-bezier(.5,0,.2,1)}
   /* the app fills the screen, with one bar under it */
   #full{display:block;position:fixed;inset:0;z-index:10;background:var(--green)}
   #full .glass{position:absolute;left:0;right:0;top:0;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;height:auto;max-width:480px;margin:0 auto;border-radius:0 0 26px 26px}
@@ -107,7 +129,7 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
   .go{width:48px;height:48px;top:calc(24px + var(--w)*1.052 - 24px)}.go.back{inset-inline-start:12px}.go.on{inset-inline-end:12px}
   footer{padding-bottom:40px}footer .box{padding:28px 24px}
 }
-.cover :is(.hero .tabs,.langs){display:none}
+.cover .langs{display:none}
 #shine{position:absolute;left:0;top:0;z-index:-1;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.row.new .shot{animation:none}}
 </style>
@@ -118,18 +140,19 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
   <div class="desk">
     <div class="shade"></div>
     <div class="stage">
+      <div class="road"><svg viewBox="0 0 1440 900" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M96 690C190 560 270 560 345 640S520 800 610 690S700 520 830 590" stroke="#E2E6DF" stroke-width="56"/><path d="M96 690C190 560 270 560 345 640S520 800 610 690S700 520 830 590" stroke="#0B2A21" stroke-width="48"/><path class="line" d="M96 690C190 560 270 560 345 640S520 800 610 690S700 520 830 590" stroke="#F7F5EF" stroke-width="4" stroke-dasharray="14 18" opacity=".85"/></svg><div class="stops"></div><div class="rider"><img src="scooter.webp" alt=""><img src="scooter-ride.webp" alt=""></div></div>
       <svg class="door" viewBox="0 0 1440 900" aria-hidden="true"><pattern id="rug" patternUnits="userSpaceOnUse" x="852" y="20" width="360" height="228"><image href="rug.webp" width="360" height="228"/></pattern><path d="M813 2044V394C718 218 957 68 1080 10C1203 68 1442 218 1347 394V2044Z" fill="#9AF03A"/><path d="M827 2044V394C732 218 957 82 1080 28C1203 82 1428 218 1333 394V2044Z" fill="#0F3D2E"/><path d="M839 2044V394C744 218 957 94 1080 44C1203 94 1416 218 1321 394V2044Z" fill="url(#rug)"/></svg>
       <img class="logo" src="logo.png" alt="Rahma Delivery, humanitarian aid" width="1145" height="486">
-      <div class="words" data-dir><h1 data-t="title"></h1><p data-t="intro"></p><div class="tabs"></div></div>
+      <div class="words" data-dir><h1 data-t="title"></h1><p data-t="intro"></p></div>
       <div class="langs"><button data-l="en">English</button><button data-l="fr">Français</button><button data-l="ar" lang="ar">العربية</button></div>
       <div class="live"><div class="glass"></div></div>
     </div>
   </div>
   <!-- phone -->
   <div class="mob">
-    <div class="stage"><svg class="door" viewBox="0 0 390 650" aria-hidden="true"><pattern id="rug2" patternUnits="userSpaceOnUse" x="58.2" y="82" width="216" height="136.8"><image href="rug.webp" width="216" height="136.8"/></pattern><path d="M45 1496V284C-6 189 129 102 195 69C261 102 396 189 345 284V1496Z" fill="#9AF03A"/><path d="M56 1496V284C5 189 129 113 195 84C261 113 385 189 334 284V1496Z" fill="#0F3D2E"/><path d="M66 1496V284C15 189 129 123 195 96C261 123 375 189 324 284V1496Z" fill="url(#rug2)"/></svg><span class="ph"><img src="shots/donor-home.webp" alt="" width="390" height="844"></span></div>
+    <div class="stage"><svg class="door" viewBox="0 0 390 650" aria-hidden="true"><pattern id="rug2" patternUnits="userSpaceOnUse" x="58.2" y="82" width="216" height="136.8"><image href="rug.webp" width="216" height="136.8"/></pattern><path d="M45 1496V284C-6 189 129 102 195 69C261 102 396 189 345 284V1496Z" fill="#9AF03A"/><path d="M56 1496V284C5 189 129 113 195 84C261 113 385 189 334 284V1496Z" fill="#0F3D2E"/><path d="M66 1496V284C15 189 129 123 195 96C261 123 375 189 324 284V1496Z" fill="url(#rug2)"/></svg><button class="ph" id="try"><img src="shots/donor-home.webp" alt="" width="390" height="844"></button></div>
     <div class="top"><img src="logo.png" alt="Rahma Delivery, humanitarian aid" width="1145" height="486"><select aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option></select></div>
-    <div class="sheet" data-dir><h1 data-t="title"></h1><button class="btn" id="try"><span data-t="begin"></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div>
+    <div class="sheet" data-dir><h1 data-t="title"></h1><div class="road"><div class="lane"></div><div class="stops"></div><div class="rider"><img src="scooter.webp" alt=""><img src="scooter-ride.webp" alt=""></div></div></div>
   </div>
 </header>
 <section id="all" data-dir><div class="wrap"><h2 data-t="all"></h2><div class="tabs"></div></div><div class="strip"><div class="row" tabindex="0"></div><button class="go back"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button><button class="go on"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div></section>
@@ -175,19 +198,19 @@ const PEOPLE = [
 ];
 const TEXT = {
   en: {
-    title: 'Food aid, from the donor to the door', intro: 'Step inside. It’s the real app, with invented people.', begin: 'Try the app', all: 'Every screen', close: 'Back to the page', prev: 'Previous', next: 'Next', well: 'Done, well done',
+    title: 'Food aid, from the donor to the door', intro: 'It’s the real app, with invented people. Pick a stop on the road.', begin: 'Try the app', all: 'Every screen', close: 'Back to the page', prev: 'Previous', next: 'Next', well: 'Done, well done',
     built: 'How it is built', how: 'React Native and Expo for the app, Spring Boot microservices for the backend, and a Python service for the AI: product scan, stock forecasts, best order for deliveries. In English, French and Arabic.',
     roles: ['Donor', 'Association', 'Volunteer', 'Family'],
     steps: [['Tap Donate', 'Fill the family’s basket', 'Publish it'], ['Open Matches', 'Look at the best match', 'Approve it'], ['Tap GO', 'Slide to accept the delivery', 'Pick it up, then Proof of delivery', 'Add a photo and any 6 digits'], ['Tap Follow on map', 'Slide up, tap Show my code']],
   },
   fr: {
-    title: 'L’aide alimentaire, du donateur à la porte', intro: 'Entrez. C’est la vraie application, avec des personnes inventées.', begin: 'Essayer l’application', all: 'Tous les écrans', close: 'Retour à la page', prev: 'Précédent', next: 'Suite', well: 'C’est fait, bravo',
+    title: 'L’aide alimentaire, du donateur à la porte', intro: 'C’est la vraie application, avec des personnes inventées. Choisissez un arrêt sur la route.', begin: 'Essayer l’application', all: 'Tous les écrans', close: 'Retour à la page', prev: 'Précédent', next: 'Suite', well: 'C’est fait, bravo',
     built: 'Comment c’est fait', how: 'React Native et Expo pour l’application, des microservices Spring Boot pour le serveur, et un service Python pour l’IA : scan des produits, prévisions de stock, meilleur ordre de livraison. En français, anglais et arabe.',
     roles: ['Donateur', 'Association', 'Bénévole', 'Famille'],
     steps: [['Touchez Donner', 'Remplissez le panier', 'Publiez-le'], ['Ouvrez Matchs', 'Regardez le meilleur', 'Approuvez-le'], ['Touchez GO', 'Glissez pour accepter la livraison', 'Récupérez-la, puis Preuve de livraison', 'Ajoutez une photo et 6 chiffres'], ['Touchez Suivre sur la carte', 'Glissez, touchez Afficher mon code']],
   },
   ar: {
-    title: 'المساعدة الغذائية، من المتبرع إلى باب الأسرة', intro: 'تفضل بالدخول. هذا هو التطبيق الحقيقي، بأشخاص من نسج الخيال.', begin: 'جرّب التطبيق', all: 'كل الشاشات', close: 'العودة إلى الصفحة', prev: 'السابق', next: 'التالي', well: 'تم، أحسنت',
+    title: 'المساعدة الغذائية، من المتبرع إلى باب الأسرة', intro: 'هذا هو التطبيق الحقيقي، بأشخاص من نسج الخيال. اختر محطة على الطريق.', begin: 'جرّب التطبيق', all: 'كل الشاشات', close: 'العودة إلى الصفحة', prev: 'السابق', next: 'التالي', well: 'تم، أحسنت',
     built: 'كيف بُني التطبيق', how: 'React Native وExpo للتطبيق، وخدمات Spring Boot للخادم، وخدمة Python للذكاء الاصطناعي: التعرف على المنتجات وتوقع المخزون وأفضل ترتيب للتوصيل. بالعربية والفرنسية والإنجليزية.',
     roles: ['متبرع', 'جمعية', 'متطوع', 'أسرة'],
     steps: [['اضغط على تبرع', 'املأ قفة الأسرة', 'انشرها'], ['افتح المطابقات', 'اطلع على أفضل مطابقة', 'وافق عليها'], ['اضغط على GO', 'اسحب لقبول التوصيلة', 'استلمها ثم إثبات التسليم', 'أضف صورة وأي 6 أرقام'], ['اضغط على تابع على الخريطة', 'اسحب للأعلى ثم إظهار رمزي']],
@@ -226,14 +249,15 @@ function words() {
   $$('[data-dir]').forEach((e) => { e.dir = lang === 'ar' ? 'rtl' : 'ltr'; });
   $$('[data-t]').forEach((e) => { e.textContent = t()[e.dataset.t]; });
   $$('[data-l]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === lang));
-  $('.x').setAttribute('aria-label', t().close);
+  $('.x').setAttribute('aria-label', t().close); $('#try').setAttribute('aria-label', t().begin);
   $('.go.back').setAttribute('aria-label', t().prev);
   $('.go.on').setAttribute('aria-label', t().next);
   $('select').value = lang;
   who(); list(); fit();
 }
 function who() {
-  pills($('.hero .tabs'), person, (i) => be(i));
+  $('#try img').src = `shots/${PEOPLE[person].first}.webp`;
+  stops(); ride();
   const steps = t().steps[person];
   $('.bar small').textContent = t().roles[person];
   $('.bar div b').textContent = steps[step] ?? t().well;
@@ -246,6 +270,57 @@ function list() {
   $$('.shot').forEach((s, i) => s.style.setProperty('--i', i));
   $('.row').classList.remove('new');
   turn(false);
+}
+
+/* ---- the road */
+const STOPS = [[130, 652, 42], [345, 640, 50], [560, 738, 44], [740, 572, 40]]; // where each stop is, and how far under it its name goes
+function stops() {
+  $$('.stops').forEach((box) => {
+    if (box.children.length !== PEOPLE.length) box.replaceChildren(...PEOPLE.map((_, i) => el('button', { className: 'stop', onclick: () => pick(i) }, el('i'), el('b'))));
+    [...box.children].forEach((b, i) => {
+      const [x, y, drop] = STOPS[i];
+      b.lastChild.textContent = t().roles[i];
+      b.setAttribute('aria-pressed', i === person);
+      if (box.closest('.desk')) { b.style.left = `${x}px`; b.style.top = `${y}px`; b.style.setProperty('--drop', `${drop}px`); }
+      else b.style.setProperty('--k', lang === 'ar' ? 3 - i : i);
+    });
+  });
+}
+/** On a phone the scooter sets off first, then the app opens. */
+function pick(i) {
+  if (wide.matches || i === person) { be(i); return; }
+  person = i; step = 0; who();
+  clearTimeout(pick.later); pick.later = setTimeout(() => be(i), 750);
+}
+const line = $('.line'), track = Array.from({ length: 241 }, (_, i) => line.getPointAtLength((line.getTotalLength() * i) / 240));
+const spot = (x) => track.reduce((best, p, i) => (Math.abs(p.x - x) < Math.abs(track[best].x - x) ? i : best), 0);
+let seat = spot(STOPS[0][0]), trip = 0, target = -1;
+/** Puts the scooter on the road, leaning with the slope. */
+function sit() {
+  const i = Math.min(239, Math.max(1, Math.floor(seat))), a = track[i], b = track[i + 1], f = seat - i, x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f;
+  const from = track[Math.max(0, i - 8)], to = track[Math.min(240, i + 8)], lean = trip ? Math.atan2(to.y - from.y, to.x - from.x) * 28 : 0;
+  $('.desk .rider').style.transform = `translate(${x - 59}px,${y - 128}px) rotate(${lean}deg)`;
+}
+function ride() {
+  const small = $('.mob .rider'), k = lang === 'ar' ? 3 - person : person, was = Number(small.style.getPropertyValue('--k') || k);
+  small.style.setProperty('--k', k);
+  if (k !== was) { small.classList.toggle('west', k < was); small.classList.add('go-on'); clearTimeout(ride.rest); ride.rest = setTimeout(() => { small.classList.remove('go-on'); small.classList.toggle('west', lang === 'ar'); }, 700); }
+  else small.classList.toggle('west', lang === 'ar');
+  const goal = spot(STOPS[person][0]), box = $('.desk .rider');
+  if (goal === target) return;
+  const first = target < 0, from = seat, long = 700 + Math.abs(goal - from) * 6;
+  target = goal; cancelAnimationFrame(trip); trip = 0;
+  if (first) { seat = goal; sit(); return; }
+  box.classList.toggle('west', goal < from); box.classList.add('go-on');
+  let gone = 0, before = performance.now();
+  const drive = (now) => {
+    gone += Math.min(34, now - before); before = now;
+    const x = Math.min(1, gone / long);
+    seat = from + (goal - from) * (x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2);
+    if (x < 1) { trip = requestAnimationFrame(drive); sit(); return; }
+    trip = 0; sit(); box.classList.remove('go-on', 'west');
+  };
+  trip = requestAnimationFrame(drive);
 }
 
 /* ---- the arrows: from one phone to the next, round and round inside the chosen person */
@@ -305,7 +380,7 @@ addEventListener('message', (e) => {
   const i = PEOPLE[person].did.findLastIndex((did) => did(e.data.rahma, e.data.value));
   if (i >= step) { step = i + 1; who(); }
 });
-$('#try').onclick = () => be(0);
+$('#try').onclick = () => be(person);
 $('.next').onclick = () => be((person + 1) % PEOPLE.length);
 $('.x').onclick = () => history.back();
 addEventListener('popstate', () => { if (open) shut(); });
