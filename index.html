@@ -343,13 +343,13 @@ function shine() {
     pen.setTransform(dpr, 0, 0, dpr, 0, 0);
     pen.clearRect(0, Math.min(top, cleared[0]) - 40, W, Math.max(top, cleared[1]) - Math.min(top, cleared[0]) + h + 80); cleared = [top, top];
     mouse.on += (mouse.want - mouse.on) * .08;
-    const beam = -250 + ((now % 6500) / 4300) * (W + h * .55 + 500);
-    const light = (x, y) => { const d = x + (y - top) * .55 - beam; return Math.exp(-((d / 120) ** 2)) + .55 * Math.exp(-(((d + 260) / 50) ** 2)); };
+    const beam = -250 + ((now % 11000) / 6000) * (W + h * .55 + 500);
+    const light = (x, y) => { const d = x + (y - top) * .55 - beam; return Math.exp(-((d / 130) ** 2)); };
     for (let j = Math.floor(top / tile); j * tile < top + h; j++) {
       for (let i = 0; i * tile < W; i++) {
         const x = (i + .5) * tile, y = (j + .5) * tile, o = own(i, j);
-        let a = calm ? .85 * Math.max(0, Math.sin(now / 1500 + o * TAU)) ** 5 : light(x, y) * (.55 + .45 * o);
-        if (mouse.on > .02) a += mouse.on * .9 * Math.exp(-((x - mouse.x) ** 2 + (y - top - mouse.y) ** 2) / 26000);
+        let a = calm ? .3 * Math.max(0, Math.sin(now / 2600 + o * TAU)) ** 14 : light(x, y) * (.14 + .2 * o);
+        if (mouse.on > .02) a += mouse.on * .32 * Math.exp(-((x - mouse.x) ** 2 + (y - top - mouse.y) ** 2) / 26000);
         if (quiet(x, y)) a *= .3;
         if (a < .02) continue;
         pen.globalAlpha = Math.min(1, a);
@@ -357,19 +357,19 @@ function shine() {
       }
     }
     // sparkles sit on the points of the tiles, more of them where the light passes
-    const want = Math.max(12, (W * h) / 34000);
-    if (sparks.length < want && Math.random() < lapse / 28) {
+    const want = Math.max(5, (W * h) / 110000);
+    if (sparks.length < want && Math.random() < lapse / 200) {
       let best;
       for (let k = 0; k < 5; k++) {
         const a = Math.floor(Math.random() * 8) * (TAU / 8), x = (Math.floor(Math.random() * (W / tile)) + .5 + Math.cos(a) / 2) * tile, y = (Math.floor((top + Math.random() * h) / tile) + .5 + Math.sin(a) / 2) * tile;
         if (quiet(x, y)) continue; const l = calm ? 0 : light(x, y); if (!best || l > best.l) best = { x, y, l };
       }
-      if (best) sparks.push({ ...best, born: now, life: (calm ? 2200 : 900) + Math.random() * 1000, size: (wide.matches ? 26 : 20) + Math.random() * 30, spin: Math.random() - .5 });
+      if (best) sparks.push({ ...best, born: now, life: (calm ? 2600 : 1600) + Math.random() * 1200, size: (wide.matches ? 17 : 14) + Math.random() * 16, spin: Math.random() - .5 });
     }
     sparks = sparks.filter((s) => now - s.born < s.life);
     for (const s of sparks) {
       const u = (now - s.born) / s.life, glow = Math.sin(u * Math.PI), z = calm ? s.size : s.size * (.35 + .65 * glow);
-      pen.globalAlpha = glow; pen.save(); pen.translate(s.x, s.y); if (!calm) pen.rotate(s.spin * u * 1.6);
+      pen.globalAlpha = glow * .85; pen.save(); pen.translate(s.x, s.y); if (!calm) pen.rotate(s.spin * u * 1.6);
       pen.drawImage(spark, -z / 2, -z / 2, z, z); pen.restore();
     }
   }
