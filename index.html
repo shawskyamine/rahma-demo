@@ -310,7 +310,7 @@ wide.addEventListener('change', () => { if (open) shut(); fit(); if (wide.matche
 /* ---- the tiles shine: a light runs over them, they glow under the mouse, and small sparkles come and go */
 function shine() {
   const canvas = $('#shine'), pen = canvas.getContext('2d'), TAU = Math.PI * 2;
-  let W, H, tile, dpr, glaze, spark, sparks = [], words, before = 0, cleared = [0, 0];
+  let W, H, tile, dpr, glaze, spark, sparks = [], words, door, before = 0, cleared = [0, 0];
   const mouse = { x: 0, y: 0, on: 0, want: 0 };
   const sprite = (size, draw) => { const c = el('canvas', { width: Math.ceil(size * dpr), height: Math.ceil(size * dpr) }), p = c.getContext('2d'); p.scale(dpr, dpr); p.translate(size / 2, size / 2); draw(p); return c; };
   const star = (p, r, points, deep) => { p.beginPath(); for (let i = 0; i < points * 2; i++) { const d = i % 2 ? r * deep : r, a = (i * Math.PI) / points; p.lineTo(d * Math.cos(a), d * Math.sin(a)); } p.closePath(); };
@@ -318,7 +318,8 @@ function shine() {
     dpr = Math.min(devicePixelRatio || 1, 1.5); tile = wide.matches ? 96 : 65;
     W = document.documentElement.clientWidth; H = document.body.offsetHeight;
     canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.width = `${W}px`; canvas.style.height = `${H}px`;
-    words = ['.words', '.langs'].map((s) => { const b = $(s).getBoundingClientRect(); return { l: b.left - 40, r: b.right + 10, t: b.top + scrollY - 35, b: b.bottom + scrollY + 20 }; });
+const d = $(wide.matches ? '.live' : '.mob .ph').getBoundingClientRect(), side = d.width * .3; door = { l: d.left - side, r: d.right + side, t: d.top + scrollY - 20, b: d.bottom + scrollY + 60 };
+    words = (wide.matches ? ['.words', '.langs'] : ['.sheet']).map((s) => { const b = $(s).getBoundingClientRect(); return { l: b.left - 40, r: b.right + 10, t: b.top + scrollY - 35, b: b.bottom + scrollY + 20 }; });
     glaze = sprite(tile + 4, (p) => {
       const g = p.createLinearGradient(-tile / 2, -tile / 2, tile / 2, tile / 2);
       g.addColorStop(0, 'rgba(226,255,243,.95)'); g.addColorStop(.42, 'rgba(120,226,184,.5)'); g.addColorStop(.6, 'rgba(120,226,184,.28)'); g.addColorStop(1, 'rgba(190,255,226,.6)');
@@ -360,9 +361,9 @@ function shine() {
     const want = Math.max(5, (W * h) / 110000);
     if (sparks.length < want && Math.random() < lapse / 200) {
       let best;
-      for (let k = 0; k < 5; k++) {
+      for (let k = 0; k < 8 && !(best && k > 3); k++) {
         const a = Math.floor(Math.random() * 8) * (TAU / 8), x = (Math.floor(Math.random() * (W / tile)) + .5 + Math.cos(a) / 2) * tile, y = (Math.floor((top + Math.random() * h) / tile) + .5 + Math.sin(a) / 2) * tile;
-        if (quiet(x, y)) continue; const l = calm ? 0 : light(x, y); if (!best || l > best.l) best = { x, y, l };
+        if (quiet(x, y) || (x > door.l && x < door.r && y > door.t && y < door.b)) continue; const l = calm || sparks.length % 2 ? 0 : light(x, y); if (!best || l > best.l) best = { x, y, l };
       }
       if (best) sparks.push({ ...best, born: now, life: (calm ? 2600 : 1600) + Math.random() * 1200, size: (wide.matches ? 17 : 14) + Math.random() * 16, spin: Math.random() - .5 });
     }
