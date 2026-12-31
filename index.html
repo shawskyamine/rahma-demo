@@ -2,189 +2,257 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rahma, food aid from the donor to the door</title>
-<meta name="description" content="A mobile app that connects donors, volunteers, associations and families. See the screens and try the demo.">
+<meta name="description" content="A mobile app that connects donors, associations, volunteers and families. Step inside and try it.">
 <meta property="og:title" content="Rahma, food aid from the donor to the door">
-<meta property="og:description" content="See the screens and try the demo in your browser.">
+<meta property="og:description" content="A mobile app that connects donors, associations, volunteers and families. Step inside and try it.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://shawskyamine.github.io/rahma-demo/">
 <meta property="og:image" content="https://shawskyamine.github.io/rahma-demo/cover.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#143A30">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="fonts.css">
+<link rel="prefetch" href="app.js" as="script">
 <style>
-:root{--green:#173F35;--arch:#265A4B;--lime:#9AF03A;--deep:#0F3D2E;--paper:#F7F5EF;--ink:#1B2B26;--muted:#5F7068;--sage:#A8BDAF}
+:root{--green:#173F35;--lime:#9AF03A;--deep:#0F3D2E;--paper:#F7F5EF;--soft:#D3E0D8;--s:1}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:17px/1.55 PlusJakartaSans_500Medium,system-ui,sans-serif}
-h1,h2,b,.btn,.roles button{font-family:PlusJakartaSans_800ExtraBold,system-ui,sans-serif;font-weight:400}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-header{background:var(--green);color:#fff;overflow:hidden}
-header .wrap{display:grid;grid-template-columns:1fr 440px;gap:56px;padding-top:56px}
-header .wrap>div:first-child{padding-top:clamp(0px,9vh,110px)}
-.cover .wrap>div:first-child{padding-top:40px}
-.cover .btns,.cover .roles,.cover .try{display:none}
-.cover .phone{margin-top:62px}
-.logo{display:block;width:190px;height:auto;margin-bottom:40px}
-h1{font-size:clamp(38px,5.200vw,64px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
-header p{color:#D3E0D8;margin:22px 0 32px;max-width:31em;font-size:18px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:27px;text-decoration:none;background:var(--lime);color:var(--deep)}
-.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-.stage{position:relative;padding:34px 0 0;display:flex;flex-direction:column;align-items:center}
-.stage::before{content:"";position:absolute;inset:0 0 0;background:var(--arch);border-radius:220px 220px 0 0}
-.stage>*{position:relative}
-.roles{display:flex;gap:4px;background:var(--deep);padding:5px;border-radius:24px;margin:12px 0 18px}
-.try{margin-top:44px;font-size:18px}
-.roles button{border:0;background:none;color:#D3E0D8;font-size:13.500px;padding:9px 13px;border-radius:20px;cursor:pointer}
-.roles button[aria-pressed=true]{background:var(--lime);color:var(--deep)}
-.phone{background:#0B1512;border-radius:52px;padding:10px;box-shadow:0 30px 60px rgba(5,20,14,.45)}
-.phone .in{width:332px;height:718px;border-radius:42px;overflow:hidden;background:var(--paper)}
-.phone iframe{border:0;width:390px;height:844px;transform:scale(.8513);transform-origin:0 0;display:block}
-.note{color:#D3E0D8;font-size:14px;margin:16px 0 26px;text-align:center}
-.lang{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:4px}
-section{padding:72px 0 0}
-section h2{font-size:32px;letter-spacing:-.02em;line-height:1.15;color:var(--green)}
-section p{color:var(--muted);margin-top:8px;max-width:38em}
-.row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;padding:28px max(24px,calc((100vw - 1112px)/2)) 34px;scrollbar-width:thin;scrollbar-color:var(--sage) transparent}
-.shot{flex:none;width:250px;scroll-snap-align:center;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:zoom-in}
-.shot img{display:block;width:250px;height:541px;border-radius:30px;border:6px solid #0B1512;background:#E6EBE2;transition:transform .2s}
-.shot:hover img{transform:translateY(-6px)}
-.shot span{display:block;margin-top:14px;font-family:PlusJakartaSans_700Bold,system-ui,sans-serif;padding:0 6px}
-footer{background:var(--green);color:#fff;margin-top:72px;padding:56px 0}
-footer .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center}
-footer p{color:#D3E0D8;max-width:36em}
-footer b{display:block;font-size:24px;margin-bottom:8px}
-dialog{border:0;background:none;margin:auto;padding:0;max-width:none;max-height:none;color:#fff}
-dialog::backdrop{background:rgba(8,20,15,.88)}
-dialog figure{display:flex;align-items:center;gap:20px}
-dialog img{height:min(86vh,844px);aspect-ratio:390/844;border-radius:34px;border:6px solid #0B1512;display:block}
-dialog figcaption{text-align:center;margin-top:12px;font-family:PlusJakartaSans_700Bold,system-ui,sans-serif}
-dialog button{width:52px;height:52px;border-radius:26px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer;flex:none}
-#close{position:fixed;top:18px;right:18px}
+[hidden]{display:none!important}
+/* the zellige wall, behind everything */
+body{background:#143A30 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='480'><rect width='100%' height='100%' fill='%23143A30'/><g stroke='%230C2A22' stroke-width='2.6'><path fill='%231F5144' d='M96.0 48.0L81.9 62.1L81.9 81.9L62.1 81.9L48.0 96.0L33.9 81.9L14.1 81.9L14.1 62.1L0.0 48.0L14.1 33.9L14.1 14.1L33.9 14.1L48.0 0.0L62.1 14.1L81.9 14.1L81.9 33.9ZM96.0 144.0L81.9 158.1L81.9 177.9L62.1 177.9L48.0 192.0L33.9 177.9L14.1 177.9L14.1 158.1L0.0 144.0L14.1 129.9L14.1 110.1L33.9 110.1L48.0 96.0L62.1 110.1L81.9 110.1L81.9 129.9ZM192.0 240.0L177.9 254.1L177.9 273.9L158.1 273.9L144.0 288.0L129.9 273.9L110.1 273.9L110.1 254.1L96.0 240.0L110.1 225.9L110.1 206.1L129.9 206.1L144.0 192.0L158.1 206.1L177.9 206.1L177.9 225.9ZM192.0 336.0L177.9 350.1L177.9 369.9L158.1 369.9L144.0 384.0L129.9 369.9L110.1 369.9L110.1 350.1L96.0 336.0L110.1 321.9L110.1 302.1L129.9 302.1L144.0 288.0L158.1 302.1L177.9 302.1L177.9 321.9ZM288.0 48.0L273.9 62.1L273.9 81.9L254.1 81.9L240.0 96.0L225.9 81.9L206.1 81.9L206.1 62.1L192.0 48.0L206.1 33.9L206.1 14.1L225.9 14.1L240.0 0.0L254.1 14.1L273.9 14.1L273.9 33.9ZM288.0 432.0L273.9 446.1L273.9 465.9L254.1 465.9L240.0 480.0L225.9 465.9L206.1 465.9L206.1 446.1L192.0 432.0L206.1 417.9L206.1 398.1L225.9 398.1L240.0 384.0L254.1 398.1L273.9 398.1L273.9 417.9ZM384.0 144.0L369.9 158.1L369.9 177.9L350.1 177.9L336.0 192.0L321.9 177.9L302.1 177.9L302.1 158.1L288.0 144.0L302.1 129.9L302.1 110.1L321.9 110.1L336.0 96.0L350.1 110.1L369.9 110.1L369.9 129.9ZM384.0 240.0L369.9 254.1L369.9 273.9L350.1 273.9L336.0 288.0L321.9 273.9L302.1 273.9L302.1 254.1L288.0 240.0L302.1 225.9L302.1 206.1L321.9 206.1L336.0 192.0L350.1 206.1L369.9 206.1L369.9 225.9ZM480.0 336.0L465.9 350.1L465.9 369.9L446.1 369.9L432.0 384.0L417.9 369.9L398.1 369.9L398.1 350.1L384.0 336.0L398.1 321.9L398.1 302.1L417.9 302.1L432.0 288.0L446.1 302.1L465.9 302.1L465.9 321.9ZM480.0 432.0L465.9 446.1L465.9 465.9L446.1 465.9L432.0 480.0L417.9 465.9L398.1 465.9L398.1 446.1L384.0 432.0L398.1 417.9L398.1 398.1L417.9 398.1L432.0 384.0L446.1 398.1L465.9 398.1L465.9 417.9Z'/><path fill='%23285F50' d='M96.0 240.0L81.9 254.1L81.9 273.9L62.1 273.9L48.0 288.0L33.9 273.9L14.1 273.9L14.1 254.1L0.0 240.0L14.1 225.9L14.1 206.1L33.9 206.1L48.0 192.0L62.1 206.1L81.9 206.1L81.9 225.9ZM192.0 432.0L177.9 446.1L177.9 465.9L158.1 465.9L144.0 480.0L129.9 465.9L110.1 465.9L110.1 446.1L96.0 432.0L110.1 417.9L110.1 398.1L129.9 398.1L144.0 384.0L158.1 398.1L177.9 398.1L177.9 417.9ZM288.0 144.0L273.9 158.1L273.9 177.9L254.1 177.9L240.0 192.0L225.9 177.9L206.1 177.9L206.1 158.1L192.0 144.0L206.1 129.9L206.1 110.1L225.9 110.1L240.0 96.0L254.1 110.1L273.9 110.1L273.9 129.9ZM384.0 336.0L369.9 350.1L369.9 369.9L350.1 369.9L336.0 384.0L321.9 369.9L302.1 369.9L302.1 350.1L288.0 336.0L302.1 321.9L302.1 302.1L321.9 302.1L336.0 288.0L350.1 302.1L369.9 302.1L369.9 321.9ZM480.0 48.0L465.9 62.1L465.9 81.9L446.1 81.9L432.0 96.0L417.9 81.9L398.1 81.9L398.1 62.1L384.0 48.0L398.1 33.9L398.1 14.1L417.9 14.1L432.0 0.0L446.1 14.1L465.9 14.1L465.9 33.9Z'/><path fill='%232C6B59' d='M96.0 336.0L81.9 350.1L81.9 369.9L62.1 369.9L48.0 384.0L33.9 369.9L14.1 369.9L14.1 350.1L0.0 336.0L14.1 321.9L14.1 302.1L33.9 302.1L48.0 288.0L62.1 302.1L81.9 302.1L81.9 321.9ZM192.0 48.0L177.9 62.1L177.9 81.9L158.1 81.9L144.0 96.0L129.9 81.9L110.1 81.9L110.1 62.1L96.0 48.0L110.1 33.9L110.1 14.1L129.9 14.1L144.0 0.0L158.1 14.1L177.9 14.1L177.9 33.9ZM288.0 240.0L273.9 254.1L273.9 273.9L254.1 273.9L240.0 288.0L225.9 273.9L206.1 273.9L206.1 254.1L192.0 240.0L206.1 225.9L206.1 206.1L225.9 206.1L240.0 192.0L254.1 206.1L273.9 206.1L273.9 225.9ZM384.0 432.0L369.9 446.1L369.9 465.9L350.1 465.9L336.0 480.0L321.9 465.9L302.1 465.9L302.1 446.1L288.0 432.0L302.1 417.9L302.1 398.1L321.9 398.1L336.0 384.0L350.1 398.1L369.9 398.1L369.9 417.9ZM480.0 144.0L465.9 158.1L465.9 177.9L446.1 177.9L432.0 192.0L417.9 177.9L398.1 177.9L398.1 158.1L384.0 144.0L398.1 129.9L398.1 110.1L417.9 110.1L432.0 96.0L446.1 110.1L465.9 110.1L465.9 129.9Z'/><path fill='%2334806A' d='M96.0 432.0L81.9 446.1L81.9 465.9L62.1 465.9L48.0 480.0L33.9 465.9L14.1 465.9L14.1 446.1L0.0 432.0L14.1 417.9L14.1 398.1L33.9 398.1L48.0 384.0L62.1 398.1L81.9 398.1L81.9 417.9ZM192.0 144.0L177.9 158.1L177.9 177.9L158.1 177.9L144.0 192.0L129.9 177.9L110.1 177.9L110.1 158.1L96.0 144.0L110.1 129.9L110.1 110.1L129.9 110.1L144.0 96.0L158.1 110.1L177.9 110.1L177.9 129.9ZM288.0 336.0L273.9 350.1L273.9 369.9L254.1 369.9L240.0 384.0L225.9 369.9L206.1 369.9L206.1 350.1L192.0 336.0L206.1 321.9L206.1 302.1L225.9 302.1L240.0 288.0L254.1 302.1L273.9 302.1L273.9 321.9ZM384.0 48.0L369.9 62.1L369.9 81.9L350.1 81.9L336.0 96.0L321.9 81.9L302.1 81.9L302.1 62.1L288.0 48.0L302.1 33.9L302.1 14.1L321.9 14.1L336.0 0.0L350.1 14.1L369.9 14.1L369.9 33.9ZM480.0 240.0L465.9 254.1L465.9 273.9L446.1 273.9L432.0 288.0L417.9 273.9L398.1 273.9L398.1 254.1L384.0 240.0L398.1 225.9L398.1 206.1L417.9 206.1L432.0 192.0L446.1 206.1L465.9 206.1L465.9 225.9Z'/><path fill='%23143A30' stroke-width='2' d='M67.2 48.0L61.6 53.6L61.6 61.6L53.6 61.6L48.0 67.2L42.4 61.6L34.4 61.6L34.4 53.6L28.8 48.0L34.4 42.4L34.4 34.4L42.4 34.4L48.0 28.8L53.6 34.4L61.6 34.4L61.6 42.4ZM67.2 144.0L61.6 149.6L61.6 157.6L53.6 157.6L48.0 163.2L42.4 157.6L34.4 157.6L34.4 149.6L28.8 144.0L34.4 138.4L34.4 130.4L42.4 130.4L48.0 124.8L53.6 130.4L61.6 130.4L61.6 138.4ZM67.2 240.0L61.6 245.6L61.6 253.6L53.6 253.6L48.0 259.2L42.4 253.6L34.4 253.6L34.4 245.6L28.8 240.0L34.4 234.4L34.4 226.4L42.4 226.4L48.0 220.8L53.6 226.4L61.6 226.4L61.6 234.4ZM67.2 336.0L61.6 341.6L61.6 349.6L53.6 349.6L48.0 355.2L42.4 349.6L34.4 349.6L34.4 341.6L28.8 336.0L34.4 330.4L34.4 322.4L42.4 322.4L48.0 316.8L53.6 322.4L61.6 322.4L61.6 330.4ZM67.2 432.0L61.6 437.6L61.6 445.6L53.6 445.6L48.0 451.2L42.4 445.6L34.4 445.6L34.4 437.6L28.8 432.0L34.4 426.4L34.4 418.4L42.4 418.4L48.0 412.8L53.6 418.4L61.6 418.4L61.6 426.4ZM163.2 48.0L157.6 53.6L157.6 61.6L149.6 61.6L144.0 67.2L138.4 61.6L130.4 61.6L130.4 53.6L124.8 48.0L130.4 42.4L130.4 34.4L138.4 34.4L144.0 28.8L149.6 34.4L157.6 34.4L157.6 42.4ZM163.2 144.0L157.6 149.6L157.6 157.6L149.6 157.6L144.0 163.2L138.4 157.6L130.4 157.6L130.4 149.6L124.8 144.0L130.4 138.4L130.4 130.4L138.4 130.4L144.0 124.8L149.6 130.4L157.6 130.4L157.6 138.4ZM163.2 240.0L157.6 245.6L157.6 253.6L149.6 253.6L144.0 259.2L138.4 253.6L130.4 253.6L130.4 245.6L124.8 240.0L130.4 234.4L130.4 226.4L138.4 226.4L144.0 220.8L149.6 226.4L157.6 226.4L157.6 234.4ZM163.2 336.0L157.6 341.6L157.6 349.6L149.6 349.6L144.0 355.2L138.4 349.6L130.4 349.6L130.4 341.6L124.8 336.0L130.4 330.4L130.4 322.4L138.4 322.4L144.0 316.8L149.6 322.4L157.6 322.4L157.6 330.4ZM163.2 432.0L157.6 437.6L157.6 445.6L149.6 445.6L144.0 451.2L138.4 445.6L130.4 445.6L130.4 437.6L124.8 432.0L130.4 426.4L130.4 418.4L138.4 418.4L144.0 412.8L149.6 418.4L157.6 418.4L157.6 426.4ZM259.2 48.0L253.6 53.6L253.6 61.6L245.6 61.6L240.0 67.2L234.4 61.6L226.4 61.6L226.4 53.6L220.8 48.0L226.4 42.4L226.4 34.4L234.4 34.4L240.0 28.8L245.6 34.4L253.6 34.4L253.6 42.4ZM259.2 144.0L253.6 149.6L253.6 157.6L245.6 157.6L240.0 163.2L234.4 157.6L226.4 157.6L226.4 149.6L220.8 144.0L226.4 138.4L226.4 130.4L234.4 130.4L240.0 124.8L245.6 130.4L253.6 130.4L253.6 138.4ZM259.2 240.0L253.6 245.6L253.6 253.6L245.6 253.6L240.0 259.2L234.4 253.6L226.4 253.6L226.4 245.6L220.8 240.0L226.4 234.4L226.4 226.4L234.4 226.4L240.0 220.8L245.6 226.4L253.6 226.4L253.6 234.4ZM259.2 336.0L253.6 341.6L253.6 349.6L245.6 349.6L240.0 355.2L234.4 349.6L226.4 349.6L226.4 341.6L220.8 336.0L226.4 330.4L226.4 322.4L234.4 322.4L240.0 316.8L245.6 322.4L253.6 322.4L253.6 330.4ZM259.2 432.0L253.6 437.6L253.6 445.6L245.6 445.6L240.0 451.2L234.4 445.6L226.4 445.6L226.4 437.6L220.8 432.0L226.4 426.4L226.4 418.4L234.4 418.4L240.0 412.8L245.6 418.4L253.6 418.4L253.6 426.4ZM355.2 48.0L349.6 53.6L349.6 61.6L341.6 61.6L336.0 67.2L330.4 61.6L322.4 61.6L322.4 53.6L316.8 48.0L322.4 42.4L322.4 34.4L330.4 34.4L336.0 28.8L341.6 34.4L349.6 34.4L349.6 42.4ZM355.2 144.0L349.6 149.6L349.6 157.6L341.6 157.6L336.0 163.2L330.4 157.6L322.4 157.6L322.4 149.6L316.8 144.0L322.4 138.4L322.4 130.4L330.4 130.4L336.0 124.8L341.6 130.4L349.6 130.4L349.6 138.4ZM355.2 240.0L349.6 245.6L349.6 253.6L341.6 253.6L336.0 259.2L330.4 253.6L322.4 253.6L322.4 245.6L316.8 240.0L322.4 234.4L322.4 226.4L330.4 226.4L336.0 220.8L341.6 226.4L349.6 226.4L349.6 234.4ZM355.2 336.0L349.6 341.6L349.6 349.6L341.6 349.6L336.0 355.2L330.4 349.6L322.4 349.6L322.4 341.6L316.8 336.0L322.4 330.4L322.4 322.4L330.4 322.4L336.0 316.8L341.6 322.4L349.6 322.4L349.6 330.4ZM355.2 432.0L349.6 437.6L349.6 445.6L341.6 445.6L336.0 451.2L330.4 445.6L322.4 445.6L322.4 437.6L316.8 432.0L322.4 426.4L322.4 418.4L330.4 418.4L336.0 412.8L341.6 418.4L349.6 418.4L349.6 426.4ZM451.2 48.0L445.6 53.6L445.6 61.6L437.6 61.6L432.0 67.2L426.4 61.6L418.4 61.6L418.4 53.6L412.8 48.0L418.4 42.4L418.4 34.4L426.4 34.4L432.0 28.8L437.6 34.4L445.6 34.4L445.6 42.4ZM451.2 144.0L445.6 149.6L445.6 157.6L437.6 157.6L432.0 163.2L426.4 157.6L418.4 157.6L418.4 149.6L412.8 144.0L418.4 138.4L418.4 130.4L426.4 130.4L432.0 124.8L437.6 130.4L445.6 130.4L445.6 138.4ZM451.2 240.0L445.6 245.6L445.6 253.6L437.6 253.6L432.0 259.2L426.4 253.6L418.4 253.6L418.4 245.6L412.8 240.0L418.4 234.4L418.4 226.4L426.4 226.4L432.0 220.8L437.6 226.4L445.6 226.4L445.6 234.4ZM451.2 336.0L445.6 341.6L445.6 349.6L437.6 349.6L432.0 355.2L426.4 349.6L418.4 349.6L418.4 341.6L412.8 336.0L418.4 330.4L418.4 322.4L426.4 322.4L432.0 316.8L437.6 322.4L445.6 322.4L445.6 330.4ZM451.2 432.0L445.6 437.6L445.6 445.6L437.6 445.6L432.0 451.2L426.4 445.6L418.4 445.6L418.4 437.6L412.8 432.0L418.4 426.4L418.4 418.4L426.4 418.4L432.0 412.8L437.6 418.4L445.6 418.4L445.6 426.4Z'/></g></svg>") 50% 0/480px;color:#fff;font:17px/1.5 PlusJakartaSans_500Medium,system-ui,sans-serif}
+h1,h2,b,.btn,.tabs button{font-family:PlusJakartaSans_800ExtraBold,system-ui,sans-serif;font-weight:400}
+h1,h2{letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+[lang=ar] :is(h1,h2,b,.btn,.tabs button){font-weight:800;letter-spacing:0;line-height:1.3}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn{display:inline-flex;gap:10px;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:28px;background:var(--lime);color:var(--deep);white-space:nowrap}
+.btn svg{flex:none}[dir=rtl] .btn svg{transform:scaleX(-1)}
+.ph{display:block;width:var(--w);background:#0B1512;border-radius:calc(var(--w)*.135);padding:calc(var(--w)*.026)}
+.ph img{width:100%;height:auto;aspect-ratio:390/844;display:block;border-radius:calc(var(--w)*.112);background:#E6EBE2}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font-size:17px;padding:13px 22px;border-radius:30px;background:var(--deep);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}
+.tabs [aria-pressed=true]{background:var(--lime);color:var(--deep);box-shadow:none}
+
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+/* a soft shade, so the words stay easy to read on the tiles */
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,50,40,.6) 0,rgba(15,50,40,.5) 38%,rgba(15,50,40,0) 58%)}
+.stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;margin:-450px 0 0 -720px;transform:scale(var(--s))}
+.door{position:absolute;inset:0;overflow:visible}
+.logo{position:absolute;left:90px;top:52px;width:150px;height:auto}
+.words{position:absolute;left:90px;top:228px;width:620px}
+.words h1{font-size:66px}.words p{font-size:20px;margin:22px 0 34px}
+.langs{position:absolute;left:90px;bottom:60px;display:flex;gap:18px;font-size:15px}
+.langs button{opacity:.8;padding:6px 0}.langs [aria-pressed=true]{opacity:1;font-family:PlusJakartaSans_800ExtraBold,system-ui}
+.live{position:absolute;left:920px;top:150px;width:320px;background:#0B1512;border-radius:43px;padding:8px}
+.glass{position:relative;width:304px;height:658px;border-radius:36px;overflow:hidden;background:var(--paper)}
+.glass img,.glass iframe{position:absolute;left:0;top:0;border:0}
+.glass img{width:100%;height:100%;object-fit:cover;object-position:top}
+.glass iframe{width:390px;height:844px;transform:scale(.7795);transform-origin:0 0;opacity:0;transition:opacity .25s}
+.glass.up iframe{opacity:1}
+
+#all{padding:80px 0 56px}
+.wrap{max-width:1340px;margin:0 auto;padding:0 40px}
+#all .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+#all h2{font-size:44px}
+.row{display:flex;gap:26px;overflow-x:auto;padding:36px max(40px,calc((100vw - 1260px)/2)) 24px;scrollbar-width:thin;scrollbar-color:var(--lime) transparent}
+.shot{flex:none;width:236px;text-align:center}
+.shot .ph{--w:236px;box-shadow:0 18px 36px rgba(4,20,14,.45);transition:transform .2s}.shot:hover .ph{transform:translateY(-6px)}
+.shot span:last-child{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:16px;background:var(--deep);line-height:1.3;font-size:15px}
+footer{padding:0 0 64px}
+footer .box{background:var(--deep);border-radius:32px;padding:40px}
+footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10px}
+
+.mob,#full{display:none}
 @media (max-width:980px){
-  header .wrap{grid-template-columns:1fr;gap:36px;padding-top:32px}
-  .logo{margin-bottom:32px}
-  .stage{padding-top:0}
-  .phone,.note.wide{display:none}
-  .stage::before{border-radius:200px 200px 0 0;max-width:440px;margin:0 auto}
-  .roles{flex-direction:column;background:none;width:min(300px,100%);gap:10px;margin:16px 0 0}
-  .try{margin-top:64px;font-size:20px}
-  .roles button,.roles button[aria-pressed=true]{background:#fff;color:var(--green);font-size:16px;padding:16px;border-radius:28px}
-  .roles button:first-child{background:var(--lime);color:var(--deep)}
-  section{padding-top:56px}
-  section h2{font-size:27px}
-  .shot{width:220px}.shot img{width:220px;height:476px}
-  dialog button:not(#close){position:fixed;bottom:16px}
-  #prev{left:20px}#next{right:20px}
-  dialog img{height:min(78vh,166vw)}
+  body{background-size:325px}
+  .desk{display:none}.mob{display:block}
+  .hero{min-height:540px}
+  .hero .stage{width:390px;height:650px;top:var(--y,0);margin:0 0 0 -195px;transform-origin:50% 0}
+  .mob .ph{position:absolute;left:95px;top:176px;--w:200px}
+  .top{position:absolute;left:0;right:0;top:0;padding:calc(16px + env(safe-area-inset-top)) 24px 26px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(rgba(15,50,40,.92) 45%,rgba(15,50,40,0))}
+  .top img{width:104px;height:auto}
+  .top select{font:15px PlusJakartaSans_800ExtraBold,system-ui;color:#fff;background:var(--deep);border:0;border-radius:22px;height:44px;padding:0 14px}
+  .sheet{position:absolute;left:0;right:0;bottom:0;padding:64px 24px calc(26px + env(safe-area-inset-bottom));background:linear-gradient(rgba(15,50,40,0),rgba(15,50,40,.94) 58px)}
+  .sheet h1{font-size:33px;max-width:420px}.sheet .btn{width:100%;margin-top:18px}
+  /* the app fills the screen, with one bar under it */
+  #full{display:block;position:fixed;inset:0;z-index:10;background:var(--green)}
+  #full .glass{position:absolute;left:0;right:0;top:0;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;height:auto;max-width:480px;margin:0 auto;border-radius:0 0 26px 26px}
+  #full iframe{width:100%;height:100%;transform:none}
+  .bar{display:flex;position:absolute;left:0;right:0;bottom:0;height:calc(76px + env(safe-area-inset-bottom));padding:0 16px env(safe-area-inset-bottom);align-items:center;gap:12px;max-width:480px;margin:0 auto}
+  .bar .x{width:44px;height:44px;border-radius:22px;background:#265A4B;flex:none;display:grid;place-items:center}
+  .bar div{flex:1;min-width:0;line-height:1.25;text-align:start}.bar small{display:block;font-size:13px;color:var(--soft)}.bar div b{font-size:16px;display:block}
+  .bar .btn{min-height:44px;padding:0 18px;font-size:15px}
+  #all{padding:56px 0 40px}.wrap{padding:0 24px}#all h2{font-size:30px}#all .wrap{gap:18px}
+  .tabs{gap:6px}.tabs button{font-size:13px;padding:12px 11px}
+  .row{gap:16px;padding:24px 24px 14px}.shot{width:214px}.shot .ph{--w:214px}
+  footer{padding-bottom:40px}footer .box{padding:28px 24px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+.cover :is(.hero .tabs,.langs){display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div>
+<header class="hero">
+  <!-- computer: the phone in the doorway is live -->
+  <div class="desk">
+    <div class="shade"></div>
+    <div class="stage">
+      <svg class="door" viewBox="0 0 1440 900" aria-hidden="true"><path d="M813 2070V420C718 244 957 94 1080 36C1203 94 1442 244 1347 420V2070Z" fill="#9AF03A"/><path d="M827 2070V420C732 244 957 108 1080 54C1203 108 1428 244 1333 420V2070Z" fill="#0F3D2E"/><path d="M839 2070V420C744 244 957 120 1080 70C1203 120 1416 244 1321 420V2070Z" fill="#F7F5EF"/></svg>
       <img class="logo" src="logo.png" alt="Rahma Delivery, humanitarian aid" width="1145" height="486">
-      <h1>Food aid, from the donor to the door</h1>
-      <p>A mobile app that connects donors, volunteers, associations and families. Every donation is matched to a family, delivered by a volunteer and followed until it arrives.</p>
-      <div class="btns"><a class="btn" href="#donor">See the screens</a></div>
-    </div>
-    <div class="stage" id="demo">
-      <b class="try" id="try">Try the demo as</b>
-      <div class="roles" role="group" aria-labelledby="try">
-        <button data-role="donor" aria-pressed="true">Donor</button>
-        <button data-role="volunteer" aria-pressed="false">Volunteer</button>
-        <button data-role="family" aria-pressed="false">Family</button>
-        <button data-role="association" aria-pressed="false">Association</button>
-      </div>
-      <div class="phone"><div class="in"></div></div>
-      <div class="note"><span class="note wide">Tap the phone, it works. </span>All names and data are invented.<br>
-        <button class="lang" data-l="en">English</button> <button class="lang" data-l="fr">Français</button> <button class="lang" data-l="ar" lang="ar">العربية</button></div>
+      <div class="words" data-dir><h1 data-t="title"></h1><p data-t="intro"></p><div class="tabs"></div></div>
+      <div class="langs"><button data-l="en">English</button><button data-l="fr">Français</button><button data-l="ar" lang="ar">العربية</button></div>
+      <div class="live"><div class="glass"></div></div>
     </div>
   </div>
+  <!-- phone -->
+  <div class="mob">
+    <div class="stage"><svg class="door" viewBox="0 0 390 650" aria-hidden="true"><path d="M45 1496V284C-6 189 129 102 195 69C261 102 396 189 345 284V1496Z" fill="#9AF03A"/><path d="M56 1496V284C5 189 129 113 195 84C261 113 385 189 334 284V1496Z" fill="#0F3D2E"/><path d="M66 1496V284C15 189 129 123 195 96C261 123 375 189 324 284V1496Z" fill="#F7F5EF"/></svg><span class="ph"><img src="shots/donor-home.webp" alt="" width="390" height="844"></span></div>
+    <div class="top"><img src="logo.png" alt="Rahma Delivery, humanitarian aid" width="1145" height="486"><select aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option></select></div>
+    <div class="sheet" data-dir><h1 data-t="title"></h1><button class="btn" id="try"><span data-t="begin"></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div>
+  </div>
 </header>
-<main></main>
-<footer><div class="wrap">
-  <div><b>How it is built</b><p>React Native and Expo for the app, Spring Boot microservices for the backend, and a Python service for the AI: product scan, stock forecasts, best order for deliveries. In English, French and Arabic.</p></div>
-  
-</div></footer>
-<dialog aria-label="Screen"><button id="close" aria-label="Close">✕</button><figure><button id="prev" aria-label="Previous">←</button><div><img alt=""><figcaption></figcaption></div><button id="next" aria-label="Next">→</button></figure></dialog>
+<section id="all" data-dir><div class="wrap"><h2 data-t="all"></h2><div class="tabs"></div></div><div class="row" tabindex="0"></div></section>
+<footer data-dir><div class="wrap"><div class="box"><b data-t="built"></b><p data-t="how"></p></div></div></footer>
+<div id="full" hidden>
+  <div class="glass"></div>
+  <div class="bar" data-dir><button class="x"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m3 3 10 10M13 3 3 13"/></svg></button><div aria-live="polite"><small></small><b></b></div><button class="btn next"><span></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div>
+</div>
 <script>
 const SCREENS = [
-  { "role": "donor", "id": "donor-home", "title": "Home", "q": "" },
-  { "role": "donor", "id": "donor-donate", "title": "Fill a family's basket", "q": "&tab=Donate&basket=1" },
-  { "role": "donor", "id": "donor-scan", "title": "Scan a product with AI", "q": "&screen=ScanProduct", "wait": 1500 },
-  { "role": "donor", "id": "donor-track", "title": "Follow a donation", "q": "&screen=DonationDetail&params={\"donationId\":\"d0000001-demo\"}" },
-  { "role": "donor", "id": "donor-impact", "title": "Your impact", "q": "&screen=Impact" },
-  { "role": "donor", "id": "donor-story", "title": "A story to share", "q": "&screen=ShareStory" },
-  { "role": "donor", "id": "donor-campaigns", "title": "Campaigns", "q": "&screen=Campaigns" },
-  { "role": "volunteer", "id": "volunteer-offers", "title": "A new delivery nearby", "q": "" },
-  { "role": "volunteer", "id": "volunteer-missions", "title": "Today's stops, in the best order", "q": "&tab=Missions" },
-  { "role": "volunteer", "id": "volunteer-mission", "title": "On the way", "q": "&screen=ActiveMission&params={\"deliveryId\":\"l0000001-demo\"}" },
-  { "role": "volunteer", "id": "volunteer-proof", "title": "Proof of delivery", "q": "&screen=ProofOfDelivery&params={\"deliveryId\":\"l0000001-demo\"}" },
-  { "role": "family", "id": "family-home", "title": "Home", "q": "" },
-  { "role": "family", "id": "family-track", "title": "The volunteer, live", "q": "&screen=TrackDelivery&params={\"deliveryId\":\"l0000001-demo\"}" },
-  { "role": "family", "id": "family-ask", "title": "Ask for help", "q": "&screen=NewAidRequest" },
-  { "role": "association", "id": "association-dashboard", "title": "Dashboard", "q": "" },
-  { "role": "association", "id": "association-matches", "title": "Matches to approve", "q": "&tab=Matches" },
-  { "role": "association", "id": "association-match", "title": "Why this family", "q": "&screen=MatchDetail&params={\"matchId\":\"m0000001-demo\"}" },
-  { "role": "association", "id": "association-families", "title": "Families", "q": "&tab=Verifications" },
-  { "role": "association", "id": "association-stock", "title": "Stock", "q": "&tab=Stock" },
-  { "role": "association", "id": "association-forecast", "title": "What will run out", "q": "&screen=Predictions&params={\"view\":\"stock\"}" }
+  { "role": "donor", "id": "donor-home", "title": "Home", "fr": "Accueil", "ar": "الرئيسية", "q": "" },
+  { "role": "donor", "id": "donor-donate", "title": "Fill a family's basket", "fr": "Remplir le panier d’une famille", "ar": "ملء قفة أسرة", "q": "&tab=Donate&basket=1" },
+  { "role": "donor", "id": "donor-scan", "title": "Scan a product with AI", "fr": "Scanner un produit avec l’IA", "ar": "مسح منتج بالذكاء الاصطناعي", "q": "&screen=ScanProduct", "wait": 1500 },
+  { "role": "donor", "id": "donor-track", "title": "Follow a donation", "fr": "Suivre un don", "ar": "متابعة تبرع", "q": "&screen=DonationDetail&params={\"donationId\":\"d0000001-demo\"}" },
+  { "role": "donor", "id": "donor-impact", "title": "Your impact", "fr": "Votre impact", "ar": "أثرك", "q": "&screen=Impact" },
+  { "role": "donor", "id": "donor-story", "title": "A story to share", "fr": "Une story à partager", "ar": "قصة للمشاركة", "q": "&screen=ShareStory" },
+  { "role": "donor", "id": "donor-campaigns", "title": "Campaigns", "fr": "Campagnes", "ar": "الحملات", "q": "&screen=Campaigns" },
+  { "role": "volunteer", "id": "volunteer-offers", "title": "A new delivery nearby", "fr": "Une livraison tout près", "ar": "توصيلة قريبة", "q": "" },
+  { "role": "volunteer", "id": "volunteer-missions", "title": "Today's stops, in the best order", "fr": "Les arrêts du jour, dans le bon ordre", "ar": "محطات اليوم بأفضل ترتيب", "q": "&tab=Missions" },
+  { "role": "volunteer", "id": "volunteer-mission", "title": "On the way", "fr": "En route", "ar": "في الطريق", "q": "&screen=ActiveMission&params={\"deliveryId\":\"l0000001-demo\"}" },
+  { "role": "volunteer", "id": "volunteer-proof", "title": "Proof of delivery", "fr": "Preuve de livraison", "ar": "إثبات التسليم", "q": "&screen=ProofOfDelivery&params={\"deliveryId\":\"l0000001-demo\"}" },
+  { "role": "family", "id": "family-home", "title": "Home", "fr": "Accueil", "ar": "الرئيسية", "q": "" },
+  { "role": "family", "id": "family-track", "title": "The volunteer, live", "fr": "Le bénévole, en direct", "ar": "المتطوع مباشرة", "q": "&screen=TrackDelivery&params={\"deliveryId\":\"l0000001-demo\"}" },
+  { "role": "family", "id": "family-ask", "title": "Ask for help", "fr": "Demander de l’aide", "ar": "طلب مساعدة", "q": "&screen=NewAidRequest" },
+  { "role": "association", "id": "association-dashboard", "title": "Dashboard", "fr": "Tableau de bord", "ar": "لوحة التحكم", "q": "" },
+  { "role": "association", "id": "association-matches", "title": "Matches to approve", "fr": "Matchs à approuver", "ar": "مطابقات للموافقة", "q": "&tab=Matches" },
+  { "role": "association", "id": "association-match", "title": "Why this family", "fr": "Pourquoi cette famille", "ar": "لماذا هذه الأسرة", "q": "&screen=MatchDetail&params={\"matchId\":\"m0000001-demo\"}" },
+  { "role": "association", "id": "association-families", "title": "Families", "fr": "Familles", "ar": "الأسر", "q": "&tab=Verifications" },
+  { "role": "association", "id": "association-stock", "title": "Stock", "fr": "Stock", "ar": "المخزون", "q": "&tab=Stock" },
+  { "role": "association", "id": "association-forecast", "title": "What will run out", "fr": "Ce qui va manquer", "ar": "ما سينفد قريبا", "q": "&screen=Predictions&params={\"view\":\"stock\"}" }
 ]
 ;
-const ROLES = {
-  donor: ['Donors', 'Give food, essentials or money, and see where it goes.'],
-  volunteer: ['Volunteers', 'Accept a delivery nearby, follow the route, and confirm it with a code and a photo.'],
-  family: ['Families', 'Ask for help and see the delivery arrive.'],
-  association: ['Associations', 'Check families, approve matches and keep the stock filled.'],
+/** Who the visitor can be. `did` says, for each step, what the app reports when it is done. */
+const PEOPLE = [
+  { role: 'donor', first: 'donor-home', did: [(t, v) => t === 'screen' && v === 'Donate', (t, v) => t === 'basket' && v > 1, (t, v) => t === 'call' && /^\/donations\/.+\/publish$/.test(v)] },
+  { role: 'association', first: 'association-dashboard', did: [(t, v) => t === 'screen' && v === 'Matches', (t, v) => t === 'screen' && v === 'MatchDetail', (t, v) => t === 'call' && /^\/matches\/.+\/approve$/.test(v)] },
+  { role: 'volunteer', first: 'volunteer-missions', did: [(t, v) => t === 'screen' && v === 'ActiveMission', (t, v) => t === 'screen' && v === 'ProofOfDelivery', (t, v) => t === 'call' && v === '/proofs'] },
+  { role: 'family', first: 'family-home', did: [(t, v) => t === 'screen' && v === 'TrackDelivery', (t, v) => t === 'call' && v === '/beneficiaries/me/otp/rotate'] },
+];
+const TEXT = {
+  en: {
+    title: 'Food aid, from the donor to the door', intro: 'Step inside. It’s the real app, with invented people.', begin: 'Try the app', all: 'Every screen', close: 'Back to the page', next: 'Next', well: 'Done, well done',
+    built: 'How it is built', how: 'React Native and Expo for the app, Spring Boot microservices for the backend, and a Python service for the AI: product scan, stock forecasts, best order for deliveries. In English, French and Arabic.',
+    roles: ['Donor', 'Association', 'Volunteer', 'Family'],
+    steps: [['Tap Donate', 'Fill the family’s basket', 'Publish it'], ['Open Matches', 'Look at the best match', 'Approve it'], ['Open the current mission', 'Tap Proof of delivery', 'Add a photo and any 6 digits'], ['Tap Follow on map', 'Slide up, tap Show my code']],
+  },
+  fr: {
+    title: 'L’aide alimentaire, du donateur à la porte', intro: 'Entrez. C’est la vraie application, avec des personnes inventées.', begin: 'Essayer l’application', all: 'Tous les écrans', close: 'Retour à la page', next: 'Suite', well: 'C’est fait, bravo',
+    built: 'Comment c’est fait', how: 'React Native et Expo pour l’application, des microservices Spring Boot pour le serveur, et un service Python pour l’IA : scan des produits, prévisions de stock, meilleur ordre de livraison. En français, anglais et arabe.',
+    roles: ['Donateur', 'Association', 'Bénévole', 'Famille'],
+    steps: [['Touchez Donner', 'Remplissez le panier', 'Publiez-le'], ['Ouvrez Matchs', 'Regardez le meilleur', 'Approuvez-le'], ['Ouvrez la mission en cours', 'Touchez Preuve de livraison', 'Ajoutez une photo et 6 chiffres'], ['Touchez Suivre sur la carte', 'Glissez, touchez Afficher mon code']],
+  },
+  ar: {
+    title: 'المساعدة الغذائية، من المتبرع إلى باب الأسرة', intro: 'تفضل بالدخول. هذا هو التطبيق الحقيقي، بأشخاص من نسج الخيال.', begin: 'جرّب التطبيق', all: 'كل الشاشات', close: 'العودة إلى الصفحة', next: 'التالي', well: 'تم، أحسنت',
+    built: 'كيف بُني التطبيق', how: 'React Native وExpo للتطبيق، وخدمات Spring Boot للخادم، وخدمة Python للذكاء الاصطناعي: التعرف على المنتجات وتوقع المخزون وأفضل ترتيب للتوصيل. بالعربية والفرنسية والإنجليزية.',
+    roles: ['متبرع', 'جمعية', 'متطوع', 'أسرة'],
+    steps: [['اضغط على تبرع', 'املأ قفة الأسرة', 'انشرها'], ['افتح المطابقات', 'اطلع على أفضل مطابقة', 'وافق عليها'], ['افتح المهمة الحالية', 'اضغط على إثبات التسليم', 'أضف صورة وأي 6 أرقام'], ['اضغط على تابع على الخريطة', 'اسحب للأعلى ثم إظهار رمزي']],
+  },
 };
-if (location.search === '?cover') document.body.classList.add('cover'); // the picture shown with the link
-const $ = (s) => document.querySelector(s);
+const $ = (s, from = document) => from.querySelector(s);
+const $$ = (s, from = document) => [...from.querySelectorAll(s)];
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-
-for (const [role, [title, text]] of Object.entries(ROLES)) {
-  const shots = SCREENS.filter((s) => s.role === role).map((s) => el('button', { className: 'shot', onclick: () => show(SCREENS.indexOf(s)) },
-    el('img', { src: `shots/${s.id}.webp`, alt: `${title}: ${s.title}`, width: 390, height: 844, loading: 'lazy' }), el('span', { textContent: s.title })));
-  const section = el('section', { id: role }, el('div', { className: 'wrap' }, el('h2', { textContent: title }), el('p', { textContent: text })), el('div', { className: 'row' }, ...shots));
-  section.querySelector('.row').tabIndex = 0;
-  $('main').append(section);
-}
-
-// the demo: in the drawn phone on a computer, on the whole screen on a phone
-let role = 'donor', lang = 'en';
+const cover = location.search === '?cover'; // the picture shown with the link
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wide = matchMedia('(min-width:981px)');
-const address = () => `app.html?role=${role}&l=${lang}`;
-const load = () => { if (wide.matches) $('.phone .in').replaceChildren(el('iframe', { src: address(), title: 'Rahma demo' })); };
-document.querySelectorAll('.roles button').forEach((b) => { b.onclick = () => {
-  role = b.dataset.role;
-  document.querySelectorAll('.roles button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-  if (wide.matches) load(); else location.href = address();
-}; });
-document.querySelectorAll('.lang').forEach((b) => { b.onclick = () => { lang = b.dataset.l; if (wide.matches) load(); else location.href = address(); }; });
-load();
-wide.addEventListener('change', load);
+document.body.classList.toggle('cover', cover);
 
-// one screen, big
-const box = $('dialog');
-let at = 0;
-function show(i) {
-  at = (i + SCREENS.length) % SCREENS.length;
-  const s = SCREENS[at];
-  box.querySelector('img').src = `shots/${s.id}.webp`;
-  box.querySelector('img').alt = s.title;
-  box.querySelector('figcaption').textContent = s.title;
-  if (!box.open) box.showModal();
+const asked = navigator.language?.slice(0, 2);
+let lang = TEXT[asked] && !cover ? asked : 'en';
+let person = 0, listed = 0, step = 0, shown = SCREENS.find((s) => s.id === PEOPLE[0].first), open = false;
+const t = () => TEXT[lang];
+const titleOf = (s) => (lang === 'en' ? s.title : s[lang]);
+const full = $('#full');
+const glass = () => $('.glass', wide.matches ? $('.live') : full);
+
+function fit() {
+  const w = innerWidth, h = $('.hero').clientHeight, root = document.documentElement.style;
+  if (wide.matches) { root.setProperty('--s', Math.min(w / 1440, h / 900)); return; }
+  // the doorway and its phone (60 to 612 in the drawing) go between the logo and the words
+  const room = h - $('.sheet').offsetHeight - 78 + 40, s = Math.min(w / 390, room / 552);
+  root.setProperty('--s', s);
+  root.setProperty('--y', `${78 + (room - 552 * s) / 2 - 60 * s}px`);
 }
-$('#prev').onclick = () => show(at - 1);
-$('#next').onclick = () => show(at + 1);
-$('#close').onclick = () => box.close();
-box.onclick = (e) => { if (e.target === box) box.close(); };
-box.onkeydown = (e) => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
+addEventListener('resize', fit);
+
+/* ---- words */
+const pills = (box, on, pick) => box.replaceChildren(...t().roles.map((r, i) => { const b = el('button', { textContent: r, onclick: () => pick(i) }); b.setAttribute('aria-pressed', i === on); return b; }));
+function words() {
+  document.documentElement.lang = lang;
+  $$('[data-dir]').forEach((e) => { e.dir = lang === 'ar' ? 'rtl' : 'ltr'; });
+  $$('[data-t]').forEach((e) => { e.textContent = t()[e.dataset.t]; });
+  $$('[data-l]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === lang));
+  $('.x').setAttribute('aria-label', t().close);
+  $('select').value = lang;
+  who(); list(); fit();
+}
+function who() {
+  pills($('.hero .tabs'), person, (i) => be(i));
+  const steps = t().steps[person];
+  $('.bar small').textContent = t().roles[person];
+  $('.bar div b').textContent = steps[step] ?? t().well;
+  $('.next span').textContent = t().next;
+}
+function list() {
+  pills($('#all .tabs'), listed, (i) => { listed = i; list(); $('.row').scrollLeft = 0; });
+  $('.row').replaceChildren(...SCREENS.filter((s) => s.role === PEOPLE[listed].role).map((s) => el('button', { className: 'shot', onclick: () => be(listed, s) },
+    el('span', { className: 'ph' }, el('img', { src: `shots/${s.id}.webp`, alt: '', width: 390, height: 844, loading: 'lazy' })), el('span', { textContent: titleOf(s) }))));
+}
+const say = (l) => { lang = l; words(); if (wide.matches) load(); };
+$$('[data-l]').forEach((b) => { b.onclick = () => say(b.dataset.l); });
+$('select').onchange = (e) => say(e.target.value);
+
+/* ---- the app: in the doorway on a computer, on the whole screen on a phone */
+/** Its picture stays until the app is up. */
+function load() {
+  const box = glass();
+  $$('.glass').forEach((g) => { g.classList.remove('up'); g.replaceChildren(); });
+  box.append(el('img', { src: `shots/${shown.id}.webp`, alt: '' }));
+  if (!cover) box.append(el('iframe', { title: titleOf(shown), src: `app.html?role=${shown.role}&l=${lang}${shown.q}${wide.matches ? '' : '&frame=0'}` }));
+}
+function be(i, screen) {
+  person = i; step = 0;
+  shown = screen ?? SCREENS.find((s) => s.id === PEOPLE[i].first);
+  who();
+  if (wide.matches) { load(); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); return; }
+  if (!open) { history.pushState({ app: true }, ''); open = true; full.hidden = false; document.body.style.overflow = 'hidden'; }
+  load();
+}
+function shut() { open = false; full.hidden = true; document.body.style.overflow = ''; $('.glass', full).replaceChildren(); }
+addEventListener('message', (e) => {
+  const box = glass(), frame = $('iframe', box);
+  if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow || !e.data?.rahma) return;
+  if (!box.classList.contains('up')) setTimeout(() => box.classList.add('up'), 350);
+  const i = PEOPLE[person].did.findLastIndex((did) => did(e.data.rahma, e.data.value));
+  if (i >= step) { step = i + 1; who(); }
+});
+$('#try').onclick = () => be(0);
+$('.next').onclick = () => be((person + 1) % PEOPLE.length);
+$('.x').onclick = () => history.back();
+addEventListener('popstate', () => { if (open) shut(); });
+wide.addEventListener('change', () => { if (open) shut(); fit(); if (wide.matches) load(); });
+words();
+if (wide.matches) load();
 </script>
 </body>
 </html>
