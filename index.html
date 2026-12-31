@@ -148,13 +148,16 @@ const SCREENS = [
   { "role": "donor", "id": "donor-impact", "title": "Your impact", "fr": "Votre impact", "ar": "أثرك", "q": "&screen=Impact" },
   { "role": "donor", "id": "donor-story", "title": "A story to share", "fr": "Une story à partager", "ar": "قصة للمشاركة", "q": "&screen=ShareStory" },
   { "role": "donor", "id": "donor-campaigns", "title": "Campaigns", "fr": "Campagnes", "ar": "الحملات", "q": "&screen=Campaigns" },
-  { "role": "volunteer", "id": "volunteer-offers", "title": "A new delivery nearby", "fr": "Une livraison tout près", "ar": "توصيلة قريبة", "q": "" },
+  { "role": "volunteer", "id": "volunteer-home", "title": "Home: tap GO to start", "fr": "Accueil : touchez GO", "ar": "الرئيسية: اضغط GO", "q": "", "wait": 700 },
+  { "role": "volunteer", "id": "volunteer-offers", "title": "A new delivery nearby", "fr": "Une livraison tout près", "ar": "توصيلة قريبة", "q": "&online=1" },
   { "role": "volunteer", "id": "volunteer-missions", "title": "Today's stops, in the best order", "fr": "Les arrêts du jour, dans le bon ordre", "ar": "محطات اليوم بأفضل ترتيب", "q": "&tab=Missions" },
-  { "role": "volunteer", "id": "volunteer-mission", "title": "On the way", "fr": "En route", "ar": "في الطريق", "q": "&screen=ActiveMission&params={\"deliveryId\":\"l0000001-demo\"}" },
+  { "role": "volunteer", "id": "volunteer-mission", "title": "On the way", "fr": "En route", "ar": "في الطريق", "q": "&screen=ActiveMission&params={\"deliveryId\":\"l0000001-demo\"}", "wait": 900 },
   { "role": "volunteer", "id": "volunteer-proof", "title": "Proof of delivery", "fr": "Preuve de livraison", "ar": "إثبات التسليم", "q": "&screen=ProofOfDelivery&params={\"deliveryId\":\"l0000001-demo\"}" },
+  { "role": "volunteer", "id": "volunteer-done", "title": "Delivery done", "fr": "Livraison terminée", "ar": "تمت التوصيلة", "q": "&screen=MissionDone&params={\"deliveryId\":\"l0000004-demo\"}", "wait": 700 },
   { "role": "family", "id": "family-home", "title": "Home", "fr": "Accueil", "ar": "الرئيسية", "q": "" },
-  { "role": "family", "id": "family-track", "title": "The volunteer, live", "fr": "Le bénévole, en direct", "ar": "المتطوع مباشرة", "q": "&screen=TrackDelivery&params={\"deliveryId\":\"l0000001-demo\"}" },
+  { "role": "family", "id": "family-track", "title": "The volunteer, live", "fr": "Le bénévole, en direct", "ar": "المتطوع مباشرة", "q": "&screen=TrackDelivery&params={\"deliveryId\":\"l0000001-demo\"}", "wait": 900 },
   { "role": "family", "id": "family-ask", "title": "Ask for help", "fr": "Demander de l’aide", "ar": "طلب مساعدة", "q": "&screen=NewAidRequest" },
+  { "role": "family", "id": "family-requests", "title": "Their requests", "fr": "Leurs demandes", "ar": "طلباتهم", "q": "&tab=Requests" },
   { "role": "association", "id": "association-dashboard", "title": "Dashboard", "fr": "Tableau de bord", "ar": "لوحة التحكم", "q": "" },
   { "role": "association", "id": "association-matches", "title": "Matches to approve", "fr": "Matchs à approuver", "ar": "مطابقات للموافقة", "q": "&tab=Matches" },
   { "role": "association", "id": "association-match", "title": "Why this family", "fr": "Pourquoi cette famille", "ar": "لماذا هذه الأسرة", "q": "&screen=MatchDetail&params={\"matchId\":\"m0000001-demo\"}" },
@@ -167,7 +170,7 @@ const SCREENS = [
 const PEOPLE = [
   { role: 'donor', first: 'donor-home', did: [(t, v) => t === 'screen' && v === 'Donate', (t, v) => t === 'basket' && v > 1, (t, v) => t === 'call' && /^\/donations\/.+\/publish$/.test(v)] },
   { role: 'association', first: 'association-dashboard', did: [(t, v) => t === 'screen' && v === 'Matches', (t, v) => t === 'screen' && v === 'MatchDetail', (t, v) => t === 'call' && /^\/matches\/.+\/approve$/.test(v)] },
-  { role: 'volunteer', first: 'volunteer-missions', did: [(t, v) => t === 'screen' && v === 'ActiveMission', (t, v) => t === 'screen' && v === 'ProofOfDelivery', (t, v) => t === 'call' && v === '/proofs'] },
+  { role: 'volunteer', first: 'volunteer-home', did: [(t, v) => t === 'call' && v === '/volunteers/me/availability', (t, v) => t === 'call' && /^\/deliveries\/.+\/offers\/accept$/.test(v), (t, v) => t === 'screen' && v === 'ProofOfDelivery', (t, v) => t === 'call' && v === '/proofs'] },
   { role: 'family', first: 'family-home', did: [(t, v) => t === 'screen' && v === 'TrackDelivery', (t, v) => t === 'call' && v === '/beneficiaries/me/otp/rotate'] },
 ];
 const TEXT = {
@@ -175,19 +178,19 @@ const TEXT = {
     title: 'Food aid, from the donor to the door', intro: 'Step inside. It’s the real app, with invented people.', begin: 'Try the app', all: 'Every screen', close: 'Back to the page', prev: 'Previous', next: 'Next', well: 'Done, well done',
     built: 'How it is built', how: 'React Native and Expo for the app, Spring Boot microservices for the backend, and a Python service for the AI: product scan, stock forecasts, best order for deliveries. In English, French and Arabic.',
     roles: ['Donor', 'Association', 'Volunteer', 'Family'],
-    steps: [['Tap Donate', 'Fill the family’s basket', 'Publish it'], ['Open Matches', 'Look at the best match', 'Approve it'], ['Open the current mission', 'Tap Proof of delivery', 'Add a photo and any 6 digits'], ['Tap Follow on map', 'Slide up, tap Show my code']],
+    steps: [['Tap Donate', 'Fill the family’s basket', 'Publish it'], ['Open Matches', 'Look at the best match', 'Approve it'], ['Tap GO', 'Slide to accept the delivery', 'Pick it up, then Proof of delivery', 'Add a photo and any 6 digits'], ['Tap Follow on map', 'Slide up, tap Show my code']],
   },
   fr: {
     title: 'L’aide alimentaire, du donateur à la porte', intro: 'Entrez. C’est la vraie application, avec des personnes inventées.', begin: 'Essayer l’application', all: 'Tous les écrans', close: 'Retour à la page', prev: 'Précédent', next: 'Suite', well: 'C’est fait, bravo',
     built: 'Comment c’est fait', how: 'React Native et Expo pour l’application, des microservices Spring Boot pour le serveur, et un service Python pour l’IA : scan des produits, prévisions de stock, meilleur ordre de livraison. En français, anglais et arabe.',
     roles: ['Donateur', 'Association', 'Bénévole', 'Famille'],
-    steps: [['Touchez Donner', 'Remplissez le panier', 'Publiez-le'], ['Ouvrez Matchs', 'Regardez le meilleur', 'Approuvez-le'], ['Ouvrez la mission en cours', 'Touchez Preuve de livraison', 'Ajoutez une photo et 6 chiffres'], ['Touchez Suivre sur la carte', 'Glissez, touchez Afficher mon code']],
+    steps: [['Touchez Donner', 'Remplissez le panier', 'Publiez-le'], ['Ouvrez Matchs', 'Regardez le meilleur', 'Approuvez-le'], ['Touchez GO', 'Glissez pour accepter la livraison', 'Récupérez-la, puis Preuve de livraison', 'Ajoutez une photo et 6 chiffres'], ['Touchez Suivre sur la carte', 'Glissez, touchez Afficher mon code']],
   },
   ar: {
     title: 'المساعدة الغذائية، من المتبرع إلى باب الأسرة', intro: 'تفضل بالدخول. هذا هو التطبيق الحقيقي، بأشخاص من نسج الخيال.', begin: 'جرّب التطبيق', all: 'كل الشاشات', close: 'العودة إلى الصفحة', prev: 'السابق', next: 'التالي', well: 'تم، أحسنت',
     built: 'كيف بُني التطبيق', how: 'React Native وExpo للتطبيق، وخدمات Spring Boot للخادم، وخدمة Python للذكاء الاصطناعي: التعرف على المنتجات وتوقع المخزون وأفضل ترتيب للتوصيل. بالعربية والفرنسية والإنجليزية.',
     roles: ['متبرع', 'جمعية', 'متطوع', 'أسرة'],
-    steps: [['اضغط على تبرع', 'املأ قفة الأسرة', 'انشرها'], ['افتح المطابقات', 'اطلع على أفضل مطابقة', 'وافق عليها'], ['افتح المهمة الحالية', 'اضغط على إثبات التسليم', 'أضف صورة وأي 6 أرقام'], ['اضغط على تابع على الخريطة', 'اسحب للأعلى ثم إظهار رمزي']],
+    steps: [['اضغط على تبرع', 'املأ قفة الأسرة', 'انشرها'], ['افتح المطابقات', 'اطلع على أفضل مطابقة', 'وافق عليها'], ['اضغط على GO', 'اسحب لقبول التوصيلة', 'استلمها ثم إثبات التسليم', 'أضف صورة وأي 6 أرقام'], ['اضغط على تابع على الخريطة', 'اسحب للأعلى ثم إظهار رمزي']],
   },
 };
 const $ = (s, from = document) => from.querySelector(s);
