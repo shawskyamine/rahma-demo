@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rahma, food aid from the donor to the door</title>
+<meta name="description" content="A mobile app that connects donors, volunteers, associations and families. See the screens and try the demo.">
+<meta property="og:title" content="Rahma, food aid from the donor to the door">
+<meta property="og:description" content="See the screens and try the demo in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shawskyamine.github.io/rahma-demo/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--green:#173F35;--arch:#265A4B;--lime:#9AF03A;--deep:#0F3D2E;--paper:#F7F5EF;--ink:#1B2B26;--muted:#5F7068;--sage:#A8BDAF}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 PlusJakartaSans_500Medium,system-ui,sans-serif}
+h1,h2,b,.btn,.roles button{font-family:PlusJakartaSans_800ExtraBold,system-ui,sans-serif;font-weight:400}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{background:var(--green);color:#fff;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:1fr 440px;gap:56px;padding-top:56px}
+header .wrap>div:first-child{padding-top:clamp(0px,9vh,110px)}
+.cover .wrap>div:first-child{padding-top:40px}
+.cover .btns,.cover .roles,.cover .try{display:none}
+.cover .phone{margin-top:62px}
+.logo{display:block;width:190px;height:auto;margin-bottom:40px}
+h1{font-size:clamp(38px,5.200vw,64px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+header p{color:#D3E0D8;margin:22px 0 32px;max-width:31em;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:27px;text-decoration:none;background:var(--lime);color:var(--deep)}
+.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.stage{position:relative;padding:34px 0 0;display:flex;flex-direction:column;align-items:center}
+.stage::before{content:"";position:absolute;inset:0 0 0;background:var(--arch);border-radius:220px 220px 0 0}
+.stage>*{position:relative}
+.roles{display:flex;gap:4px;background:var(--deep);padding:5px;border-radius:24px;margin:12px 0 18px}
+.try{margin-top:44px;font-size:18px}
+.roles button{border:0;background:none;color:#D3E0D8;font-size:13.500px;padding:9px 13px;border-radius:20px;cursor:pointer}
+.roles button[aria-pressed=true]{background:var(--lime);color:var(--deep)}
+.phone{background:#0B1512;border-radius:52px;padding:10px;box-shadow:0 30px 60px rgba(5,20,14,.45)}
+.phone .in{width:332px;height:718px;border-radius:42px;overflow:hidden;background:var(--paper)}
+.phone iframe{border:0;width:390px;height:844px;transform:scale(.8513);transform-origin:0 0;display:block}
+.note{color:#D3E0D8;font-size:14px;margin:16px 0 26px;text-align:center}
+.lang{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:4px}
+section{padding:72px 0 0}
+section h2{font-size:32px;letter-spacing:-.02em;line-height:1.15;color:var(--green)}
+section p{color:var(--muted);margin-top:8px;max-width:38em}
+.row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;padding:28px max(24px,calc((100vw - 1112px)/2)) 34px;scrollbar-width:thin;scrollbar-color:var(--sage) transparent}
+.shot{flex:none;width:250px;scroll-snap-align:center;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:zoom-in}
+.shot img{display:block;width:250px;height:541px;border-radius:30px;border:6px solid #0B1512;background:#E6EBE2;transition:transform .2s}
+.shot:hover img{transform:translateY(-6px)}
+.shot span{display:block;margin-top:14px;font-family:PlusJakartaSans_700Bold,system-ui,sans-serif;padding:0 6px}
+footer{background:var(--green);color:#fff;margin-top:72px;padding:56px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center}
+footer p{color:#D3E0D8;max-width:36em}
+footer b{display:block;font-size:24px;margin-bottom:8px}
+dialog{border:0;background:none;margin:auto;padding:0;max-width:none;max-height:none;color:#fff}
+dialog::backdrop{background:rgba(8,20,15,.88)}
+dialog figure{display:flex;align-items:center;gap:20px}
+dialog img{height:min(86vh,844px);aspect-ratio:390/844;border-radius:34px;border:6px solid #0B1512;display:block}
+dialog figcaption{text-align:center;margin-top:12px;font-family:PlusJakartaSans_700Bold,system-ui,sans-serif}
+dialog button{width:52px;height:52px;border-radius:26px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer;flex:none}
+#close{position:fixed;top:18px;right:18px}
+@media (max-width:980px){
+  header .wrap{grid-template-columns:1fr;gap:36px;padding-top:32px}
+  .logo{margin-bottom:32px}
+  .stage{padding-top:0}
+  .phone,.note.wide{display:none}
+  .stage::before{border-radius:200px 200px 0 0;max-width:440px;margin:0 auto}
+  .roles{flex-direction:column;background:none;width:min(300px,100%);gap:10px;margin:16px 0 0}
+  .try{margin-top:64px;font-size:20px}
+  .roles button,.roles button[aria-pressed=true]{background:#fff;color:var(--green);font-size:16px;padding:16px;border-radius:28px}
+  .roles button:first-child{background:var(--lime);color:var(--deep)}
+  section{padding-top:56px}
+  section h2{font-size:27px}
+  .shot{width:220px}.shot img{width:220px;height:476px}
+  dialog button:not(#close){position:fixed;bottom:16px}
+  #prev{left:20px}#next{right:20px}
+  dialog img{height:min(78vh,166vw)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <img class="logo" src="logo.png" alt="Rahma Delivery, humanitarian aid" width="1145" height="486">
+      <h1>Food aid, from the donor to the door</h1>
+      <p>A mobile app that connects donors, volunteers, associations and families. Every donation is matched to a family, delivered by a volunteer and followed until it arrives.</p>
+      <div class="btns"><a class="btn" href="#donor">See the screens</a></div>
+    </div>
+    <div class="stage" id="demo">
+      <b class="try" id="try">Try the demo as</b>
+      <div class="roles" role="group" aria-labelledby="try">
+        <button data-role="donor" aria-pressed="true">Donor</button>
+        <button data-role="volunteer" aria-pressed="false">Volunteer</button>
+        <button data-role="family" aria-pressed="false">Family</button>
+        <button data-role="association" aria-pressed="false">Association</button>
+      </div>
+      <div class="phone"><div class="in"></div></div>
+      <div class="note"><span class="note wide">Tap the phone, it works. </span>All names and data are invented.<br>
+        <button class="lang" data-l="en">English</button> <button class="lang" data-l="fr">Français</button> <button class="lang" data-l="ar" lang="ar">العربية</button></div>
+    </div>
+  </div>
+</header>
+<main></main>
+<footer><div class="wrap">
+  <div><b>How it is built</b><p>React Native and Expo for the app, Spring Boot microservices for the backend, and a Python service for the AI: product scan, stock forecasts, best order for deliveries. In English, French and Arabic.</p></div>
+  
+</div></footer>
+<dialog aria-label="Screen"><button id="close" aria-label="Close">✕</button><figure><button id="prev" aria-label="Previous">←</button><div><img alt=""><figcaption></figcaption></div><button id="next" aria-label="Next">→</button></figure></dialog>
+<script>
+const SCREENS = [
+  { "role": "donor", "id": "donor-home", "title": "Home", "q": "" },
+  { "role": "donor", "id": "donor-donate", "title": "Fill a family's basket", "q": "&tab=Donate&basket=1" },
+  { "role": "donor", "id": "donor-scan", "title": "Scan a product with AI", "q": "&screen=ScanProduct", "wait": 1500 },
+  { "role": "donor", "id": "donor-track", "title": "Follow a donation", "q": "&screen=DonationDetail&params={\"donationId\":\"d0000001-demo\"}" },
+  { "role": "donor", "id": "donor-impact", "title": "Your impact", "q": "&screen=Impact" },
+  { "role": "donor", "id": "donor-story", "title": "A story to share", "q": "&screen=ShareStory" },
+  { "role": "donor", "id": "donor-campaigns", "title": "Campaigns", "q": "&screen=Campaigns" },
+  { "role": "volunteer", "id": "volunteer-offers", "title": "A new delivery nearby", "q": "" },
+  { "role": "volunteer", "id": "volunteer-missions", "title": "Today's stops, in the best order", "q": "&tab=Missions" },
+  { "role": "volunteer", "id": "volunteer-mission", "title": "On the way", "q": "&screen=ActiveMission&params={\"deliveryId\":\"l0000001-demo\"}" },
+  { "role": "volunteer", "id": "volunteer-proof", "title": "Proof of delivery", "q": "&screen=ProofOfDelivery&params={\"deliveryId\":\"l0000001-demo\"}" },
+  { "role": "family", "id": "family-home", "title": "Home", "q": "" },
+  { "role": "family", "id": "family-track", "title": "The volunteer, live", "q": "&screen=TrackDelivery&params={\"deliveryId\":\"l0000001-demo\"}" },
+  { "role": "family", "id": "family-ask", "title": "Ask for help", "q": "&screen=NewAidRequest" },
+  { "role": "association", "id": "association-dashboard", "title": "Dashboard", "q": "" },
+  { "role": "association", "id": "association-matches", "title": "Matches to approve", "q": "&tab=Matches" },
+  { "role": "association", "id": "association-match", "title": "Why this family", "q": "&screen=MatchDetail&params={\"matchId\":\"m0000001-demo\"}" },
+  { "role": "association", "id": "association-families", "title": "Families", "q": "&tab=Verifications" },
+  { "role": "association", "id": "association-stock", "title": "Stock", "q": "&tab=Stock" },
+  { "role": "association", "id": "association-forecast", "title": "What will run out", "q": "&screen=Predictions&params={\"view\":\"stock\"}" }
+]
+;
+const ROLES = {
+  donor: ['Donors', 'Give food, essentials or money, and see where it goes.'],
+  volunteer: ['Volunteers', 'Accept a delivery nearby, follow the route, and confirm it with a code and a photo.'],
+  family: ['Families', 'Ask for help and see the delivery arrive.'],
+  association: ['Associations', 'Check families, approve matches and keep the stock filled.'],
+};
+if (location.search === '?cover') document.body.classList.add('cover'); // the picture shown with the link
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+for (const [role, [title, text]] of Object.entries(ROLES)) {
+  const shots = SCREENS.filter((s) => s.role === role).map((s) => el('button', { className: 'shot', onclick: () => show(SCREENS.indexOf(s)) },
+    el('img', { src: `shots/${s.id}.webp`, alt: `${title}: ${s.title}`, width: 390, height: 844, loading: 'lazy' }), el('span', { textContent: s.title })));
+  const section = el('section', { id: role }, el('div', { className: 'wrap' }, el('h2', { textContent: title }), el('p', { textContent: text })), el('div', { className: 'row' }, ...shots));
+  section.querySelector('.row').tabIndex = 0;
+  $('main').append(section);
+}
+
+// the demo: in the drawn phone on a computer, on the whole screen on a phone
+let role = 'donor', lang = 'en';
+const wide = matchMedia('(min-width:981px)');
+const address = () => `app.html?role=${role}&l=${lang}`;
+const load = () => { if (wide.matches) $('.phone .in').replaceChildren(el('iframe', { src: address(), title: 'Rahma demo' })); };
+document.querySelectorAll('.roles button').forEach((b) => { b.onclick = () => {
+  role = b.dataset.role;
+  document.querySelectorAll('.roles button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  if (wide.matches) load(); else location.href = address();
+}; });
+document.querySelectorAll('.lang').forEach((b) => { b.onclick = () => { lang = b.dataset.l; if (wide.matches) load(); else location.href = address(); }; });
+load();
+wide.addEventListener('change', load);
+
+// one screen, big
+const box = $('dialog');
+let at = 0;
+function show(i) {
+  at = (i + SCREENS.length) % SCREENS.length;
+  const s = SCREENS[at];
+  box.querySelector('img').src = `shots/${s.id}.webp`;
+  box.querySelector('img').alt = s.title;
+  box.querySelector('figcaption').textContent = s.title;
+  if (!box.open) box.showModal();
+}
+$('#prev').onclick = () => show(at - 1);
+$('#next').onclick = () => show(at + 1);
+$('#close').onclick = () => box.close();
+box.onclick = (e) => { if (e.target === box) box.close(); };
+box.onkeydown = (e) => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
+</script>
+</body>
+</html>

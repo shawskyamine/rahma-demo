@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rahma · demo</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="fonts.css">
+<style>
+html,body,#root{height:100%;margin:0}
+body{background:#173F35;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#root{display:flex;max-width:480px;margin:0 auto;position:relative;overflow:hidden;background:#F7F5EF}
+#root>*{flex:1}
+*{scrollbar-width:none}
+::-webkit-scrollbar{display:none}
+.stack{position:relative;flex:1;min-height:0;min-width:0;display:flex}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;background:#F7F5EF}
+.screen>*{flex:1 1 auto;min-height:0}
+.tabs{display:flex;flex-direction:column;flex:1;min-height:0}
+.in{animation:in .26s cubic-bezier(.2,.8,.2,1)}
+[dir=rtl] .in{animation-name:in-rtl}
+.up{animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{transform:translateX(100%)}}
+@keyframes in-rtl{from{transform:translateX(-100%)}}
+@keyframes up{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.in,.up{animation:none}}
+#bar,#line{display:none;position:fixed;z-index:9999;pointer-events:none;color:#fff}
+.framed #bar{display:flex;inset:0 0 auto;height:47px;padding:6px 26px 0 34px;align-items:center;justify-content:space-between;font:15px PlusJakartaSans_700Bold;direction:ltr;box-sizing:border-box}
+.framed #line{display:block;left:50%;bottom:7px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#1B2B26}
+body[data-bar=dark] #bar{color:#1B2B26}
+.alert{position:fixed;inset:0;z-index:9998;background:rgba(8,20,15,.45);display:flex;align-items:center;justify-content:center;font:15px/1.4 PlusJakartaSans_500Medium;color:#1B2B26}
+.alert div{width:270px;background:#fff;border-radius:20px;overflow:hidden;text-align:center;padding-top:20px}
+.alert b{font:17px PlusJakartaSans_800ExtraBold;padding:0 18px;display:block}
+.alert p{margin:6px 18px 0;color:#5F7068}
+.alert button{display:block;width:100%;border:0;border-top:1px solid #E3E9E4;background:none;padding:14px;font:16px PlusJakartaSans_700Bold;color:#173F35;cursor:pointer}
+.alert button:first-of-type{margin-top:18px}
+.alert .destructive{color:#B3423A}
+.alert .cancel{color:#5F7068}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"><span>9:41</span><svg width="66" height="14" viewBox="0 0 66 14" fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.500" width="3" height="7.500" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M32 3.200c2.600 0 4.900 1 6.600 2.700l-1.500 1.600A7.300 7.300 0 0 0 32 5.400c-2 0-3.800.8-5.100 2.100l-1.500-1.600A9.300 9.300 0 0 1 32 3.200Zm0 4.300c1.400 0 2.700.6 3.600 1.500L32 12.800 28.400 9A5 5 0 0 1 32 7.500Z"/><rect x="43.500" y="1" width="19" height="11.500" rx="3.500" fill="none" stroke="currentColor" opacity=".5"/><rect x="45" y="2.500" width="16" height="8.500" rx="2"/><rect x="63.500" y="5" width="2" height="4" rx="1" opacity=".5"/></svg></div>
+<div id="root"></div>
+<div id="line" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>
