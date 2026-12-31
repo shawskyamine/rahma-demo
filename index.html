@@ -57,10 +57,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wrap{max-width:1340px;margin:0 auto;padding:0 40px}
 #all .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 #all h2{font-size:44px}
-.row{display:flex;gap:26px;overflow-x:auto;padding:36px max(40px,calc((100vw - 1260px)/2)) 24px;scrollbar-width:thin;scrollbar-color:var(--lime) transparent}
-.shot{flex:none;width:236px;text-align:center}
-.shot .ph{--w:236px;box-shadow:0 18px 36px rgba(4,20,14,.45);transition:transform .2s}.shot:hover .ph{transform:translateY(-6px)}
-.shot span:last-child{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:16px;background:var(--deep);line-height:1.3;font-size:15px}
+/* the phones stand on a long rug, with an arrow on each side */
+.strip{--n:5;--gap:32px;--w:calc((min(1260px,100vw - 190px) - (var(--n) - 1)*var(--gap))/var(--n));--rug:360px;position:relative;margin-top:24px}
+.strip::before{content:"";position:absolute;left:0;right:0;top:calc(24px + var(--w)*.36);height:calc(var(--w)*1.55);background:url(rug.webp) 50% 50%/var(--rug);border:solid var(--lime);border-width:9px 0;box-shadow:0 0 0 9px #4A1533,0 24px 50px rgba(4,20,14,.5)}
+.row{position:relative;display:flex;gap:var(--gap);width:calc(var(--n)*var(--w) + (var(--n) - 1)*var(--gap) + 60px);margin:0 auto;padding:24px 30px 8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding:0 30px}
+.row::-webkit-scrollbar{display:none}
+.shot{flex:none;width:var(--w);text-align:center;scroll-snap-align:start}
+.shot:first-child{margin-inline-start:auto}.shot:last-child{margin-inline-end:auto}
+.shot .ph{box-shadow:0 0 0 2px var(--paper),0 14px 26px rgba(4,20,14,.4);transition:transform .2s}.shot:hover .ph{transform:translateY(-6px)}
+.shot b{display:inline-block;margin-top:24px;padding:10px 18px;border-radius:22px;background:var(--deep);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28);line-height:1.3;font-size:15px}
+.go{position:absolute;z-index:1;top:calc(24px + var(--w)*1.052 - 28px);width:56px;height:56px;border-radius:28px;background:var(--lime);color:var(--deep);display:grid;place-items:center;box-shadow:0 6px 18px rgba(4,20,14,.4);transition:opacity .2s}
+.go.back{inset-inline-start:max(14px,calc(50% - 706px))}.go.on{inset-inline-end:max(14px,calc(50% - 706px))}
+.go.back svg{transform:scaleX(-1)}[dir=rtl] .go.on svg{transform:scaleX(-1)}[dir=rtl] .go.back svg{transform:none}
+.go:disabled{opacity:0;visibility:hidden}
+@media (max-width:1240px){.strip{--n:4}}
 footer{padding:0 0 64px}
 footer .box{background:var(--deep);border-radius:32px;padding:40px}
 footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10px}
@@ -87,7 +97,10 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
   .bar .btn{min-height:44px;padding:0 18px;font-size:15px}
   #all{padding:56px 0 40px}.wrap{padding:0 24px}#all h2{font-size:30px}#all .wrap{gap:18px}
   .tabs{gap:6px}.tabs button{font-size:13px;padding:12px 11px}
-  .row{gap:16px;padding:24px 24px 14px}.shot{width:214px}.shot .ph{--w:214px}
+  /* one phone at a time in the middle, its neighbours behind the arrows */
+  .strip{--w:214px;--gap:18px;--rug:250px;margin-top:8px}
+  .row{width:auto;padding:24px calc(50% - var(--w)/2) 8px;scroll-padding:0}.shot{scroll-snap-align:center}
+  .go{width:48px;height:48px;top:calc(24px + var(--w)*1.052 - 24px)}.go.back{inset-inline-start:12px}.go.on{inset-inline-end:12px}
   footer{padding-bottom:40px}footer .box{padding:28px 24px}
 }
 .cover :is(.hero .tabs,.langs){display:none}
@@ -114,7 +127,7 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
     <div class="sheet" data-dir><h1 data-t="title"></h1><button class="btn" id="try"><span data-t="begin"></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div>
   </div>
 </header>
-<section id="all" data-dir><div class="wrap"><h2 data-t="all"></h2><div class="tabs"></div></div><div class="row" tabindex="0"></div></section>
+<section id="all" data-dir><div class="wrap"><h2 data-t="all"></h2><div class="tabs"></div></div><div class="strip"><div class="row" tabindex="0"></div><button class="go back"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button><button class="go on"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div></section>
 <footer data-dir><div class="wrap"><div class="box"><b data-t="built"></b><p data-t="how"></p></div></div></footer>
 <div id="full" hidden>
   <div class="glass"></div>
@@ -153,19 +166,19 @@ const PEOPLE = [
 ];
 const TEXT = {
   en: {
-    title: 'Food aid, from the donor to the door', intro: 'Step inside. It’s the real app, with invented people.', begin: 'Try the app', all: 'Every screen', close: 'Back to the page', next: 'Next', well: 'Done, well done',
+    title: 'Food aid, from the donor to the door', intro: 'Step inside. It’s the real app, with invented people.', begin: 'Try the app', all: 'Every screen', close: 'Back to the page', prev: 'Previous', next: 'Next', well: 'Done, well done',
     built: 'How it is built', how: 'React Native and Expo for the app, Spring Boot microservices for the backend, and a Python service for the AI: product scan, stock forecasts, best order for deliveries. In English, French and Arabic.',
     roles: ['Donor', 'Association', 'Volunteer', 'Family'],
     steps: [['Tap Donate', 'Fill the family’s basket', 'Publish it'], ['Open Matches', 'Look at the best match', 'Approve it'], ['Open the current mission', 'Tap Proof of delivery', 'Add a photo and any 6 digits'], ['Tap Follow on map', 'Slide up, tap Show my code']],
   },
   fr: {
-    title: 'L’aide alimentaire, du donateur à la porte', intro: 'Entrez. C’est la vraie application, avec des personnes inventées.', begin: 'Essayer l’application', all: 'Tous les écrans', close: 'Retour à la page', next: 'Suite', well: 'C’est fait, bravo',
+    title: 'L’aide alimentaire, du donateur à la porte', intro: 'Entrez. C’est la vraie application, avec des personnes inventées.', begin: 'Essayer l’application', all: 'Tous les écrans', close: 'Retour à la page', prev: 'Précédent', next: 'Suite', well: 'C’est fait, bravo',
     built: 'Comment c’est fait', how: 'React Native et Expo pour l’application, des microservices Spring Boot pour le serveur, et un service Python pour l’IA : scan des produits, prévisions de stock, meilleur ordre de livraison. En français, anglais et arabe.',
     roles: ['Donateur', 'Association', 'Bénévole', 'Famille'],
     steps: [['Touchez Donner', 'Remplissez le panier', 'Publiez-le'], ['Ouvrez Matchs', 'Regardez le meilleur', 'Approuvez-le'], ['Ouvrez la mission en cours', 'Touchez Preuve de livraison', 'Ajoutez une photo et 6 chiffres'], ['Touchez Suivre sur la carte', 'Glissez, touchez Afficher mon code']],
   },
   ar: {
-    title: 'المساعدة الغذائية، من المتبرع إلى باب الأسرة', intro: 'تفضل بالدخول. هذا هو التطبيق الحقيقي، بأشخاص من نسج الخيال.', begin: 'جرّب التطبيق', all: 'كل الشاشات', close: 'العودة إلى الصفحة', next: 'التالي', well: 'تم، أحسنت',
+    title: 'المساعدة الغذائية، من المتبرع إلى باب الأسرة', intro: 'تفضل بالدخول. هذا هو التطبيق الحقيقي، بأشخاص من نسج الخيال.', begin: 'جرّب التطبيق', all: 'كل الشاشات', close: 'العودة إلى الصفحة', prev: 'السابق', next: 'التالي', well: 'تم، أحسنت',
     built: 'كيف بُني التطبيق', how: 'React Native وExpo للتطبيق، وخدمات Spring Boot للخادم، وخدمة Python للذكاء الاصطناعي: التعرف على المنتجات وتوقع المخزون وأفضل ترتيب للتوصيل. بالعربية والفرنسية والإنجليزية.',
     roles: ['متبرع', 'جمعية', 'متطوع', 'أسرة'],
     steps: [['اضغط على تبرع', 'املأ قفة الأسرة', 'انشرها'], ['افتح المطابقات', 'اطلع على أفضل مطابقة', 'وافق عليها'], ['افتح المهمة الحالية', 'اضغط على إثبات التسليم', 'أضف صورة وأي 6 أرقام'], ['اضغط على تابع على الخريطة', 'اسحب للأعلى ثم إظهار رمزي']],
@@ -205,6 +218,8 @@ function words() {
   $$('[data-t]').forEach((e) => { e.textContent = t()[e.dataset.t]; });
   $$('[data-l]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === lang));
   $('.x').setAttribute('aria-label', t().close);
+  $('.go.back').setAttribute('aria-label', t().prev);
+  $('.go.on').setAttribute('aria-label', t().next);
   $('select').value = lang;
   who(); list(); fit();
 }
@@ -216,10 +231,31 @@ function who() {
   $('.next span').textContent = t().next;
 }
 function list() {
-  pills($('#all .tabs'), listed, (i) => { listed = i; list(); $('.row').scrollLeft = 0; });
+  pills($('#all .tabs'), listed, (i) => { listed = i; at = 0; list(); });
   $('.row').replaceChildren(...SCREENS.filter((s) => s.role === PEOPLE[listed].role).map((s) => el('button', { className: 'shot', onclick: () => be(listed, s) },
-    el('span', { className: 'ph' }, el('img', { src: `shots/${s.id}.webp`, alt: '', width: 390, height: 844, loading: 'lazy' })), el('span', { textContent: titleOf(s) }))));
+    el('span', { className: 'ph' }, el('img', { src: `shots/${s.id}.webp`, alt: '', width: 390, height: 844, loading: 'lazy' })), el('b', { textContent: titleOf(s) }))));
+  turn(false);
 }
+
+/* ---- the arrows: from one phone to the next, then on to the next person */
+let at = 0; // the first phone in view
+const each = () => { const shot = $('.shot'); return shot.offsetWidth + parseFloat(getComputedStyle($('.row')).columnGap); };
+const seen = () => (wide.matches ? Number(getComputedStyle($('.strip')).getPropertyValue('--n')) : 1);
+const last = () => Math.max(0, $$('.shot').length - seen());
+function arrows() {
+  $('.go.back').disabled = at === 0 && listed === 0;
+  $('.go.on').disabled = at === last() && listed === PEOPLE.length - 1;
+}
+function turn(smooth = !calm) {
+  at = Math.min(at, last());
+  $('.row').scrollTo({ left: at * each() * (lang === 'ar' ? -1 : 1), behavior: smooth ? 'smooth' : 'instant' });
+  arrows();
+}
+$('.go.on').onclick = () => { if (at < last()) { at += seen(); turn(); } else { listed++; at = 0; list(); } };
+$('.go.back').onclick = () => { if (at > 0) { at = Math.max(0, at - seen()); turn(); } else { listed--; at = Infinity; list(); } };
+let rest;
+$('.row').addEventListener('scroll', () => { clearTimeout(rest); rest = setTimeout(() => { at = Math.min(last(), Math.round(Math.abs($('.row').scrollLeft) / each())); arrows(); }, 150); });
+addEventListener('resize', () => turn(false));
 const say = (l) => { lang = l; words(); if (wide.matches) load(); };
 $$('[data-l]').forEach((b) => { b.onclick = () => say(b.dataset.l); });
 $('select').onchange = (e) => say(e.target.value);
