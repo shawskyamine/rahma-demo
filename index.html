@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
 /* a soft shade, so the words stay easy to read on the tiles */
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,50,40,.6) 0,rgba(15,50,40,.5) 38%,rgba(15,50,40,0) 58%)}
+.shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(15,50,40,.6) 0,rgba(15,50,40,.5) 38%,rgba(15,50,40,0) 58%)}
 .stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;margin:-450px 0 0 -720px;transform:scale(var(--s))}
 .door{position:absolute;inset:0;overflow:visible}
 .logo{position:absolute;left:90px;top:52px;width:150px;height:auto}
@@ -60,16 +60,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* the phones stand on a long rug, with an arrow on each side */
 .strip{--n:5;--gap:32px;--w:calc((min(1260px,100vw - 190px) - (var(--n) - 1)*var(--gap))/var(--n));--rug:360px;position:relative;margin-top:24px}
 .strip::before{content:"";position:absolute;left:0;right:0;top:calc(24px + var(--w)*.36);height:calc(var(--w)*1.55);background:url(rug.webp) 50% 50%/var(--rug);border:solid var(--lime);border-width:9px 0;box-shadow:0 0 0 9px #4A1533,0 24px 50px rgba(4,20,14,.5)}
-.row{position:relative;display:flex;gap:var(--gap);width:calc(var(--n)*var(--w) + (var(--n) - 1)*var(--gap) + 60px);margin:0 auto;padding:24px 30px 8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding:0 30px}
+.row{position:relative;display:flex;gap:var(--gap);width:calc(var(--n)*var(--w) + (var(--n) - 1)*var(--gap) + 60px);margin:0 auto;padding:24px 30px 8px;overflow-x:auto;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
-.shot{flex:none;width:var(--w);text-align:center;scroll-snap-align:start}
+.shot{flex:none;width:var(--w);text-align:center}
 .shot:first-child{margin-inline-start:auto}.shot:last-child{margin-inline-end:auto}
-.shot .ph{box-shadow:0 0 0 2px var(--paper),0 14px 26px rgba(4,20,14,.4);transition:transform .2s}.shot:hover .ph{transform:translateY(-6px)}
-.shot b{display:inline-block;margin-top:24px;padding:10px 18px;border-radius:22px;background:var(--deep);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28);line-height:1.3;font-size:15px}
-.go{position:absolute;z-index:1;top:calc(24px + var(--w)*1.052 - 28px);width:56px;height:56px;border-radius:28px;background:var(--lime);color:var(--deep);display:grid;place-items:center;box-shadow:0 6px 18px rgba(4,20,14,.4);transition:opacity .2s}
+.shot .ph{box-shadow:0 0 0 2px var(--paper),0 14px 26px rgba(4,20,14,.4);transition:transform .7s cubic-bezier(.22,1,.36,1),box-shadow .7s}.shot:hover .ph{transform:translateY(-6px)}
+/* the one the arrows are on */
+.shot.now .ph{transform:scale(1.07);box-shadow:0 0 0 4px var(--lime),0 18px 28px rgba(4,20,14,.45)}
+.shot.now b{background:var(--lime);color:var(--deep)}
+@keyframes rise{from{opacity:0;translate:0 40px}}
+.row.new .shot{animation:rise .7s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i)*60ms)}
+.shot b{display:inline-block;margin-top:24px;padding:10px 18px;border-radius:22px;background:var(--deep);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28);line-height:1.3;font-size:15px;transition:background .5s,color .5s}
+.go{position:absolute;z-index:1;top:calc(24px + var(--w)*1.052 - 28px);width:56px;height:56px;border-radius:28px;background:var(--lime);color:var(--deep);display:grid;place-items:center;box-shadow:0 6px 18px rgba(4,20,14,.4);transition:scale .25s}.go:hover{scale:1.08}.go:active{scale:.92}
 .go.back{inset-inline-start:max(14px,calc(50% - 706px))}.go.on{inset-inline-end:max(14px,calc(50% - 706px))}
 .go.back svg{transform:scaleX(-1)}[dir=rtl] .go.on svg{transform:scaleX(-1)}[dir=rtl] .go.back svg{transform:none}
-.go:disabled{opacity:0;visibility:hidden}
 @media (max-width:1240px){.strip{--n:4}}
 footer{padding:0 0 64px}
 footer .box{background:var(--deep);border-radius:32px;padding:40px}
@@ -99,12 +103,13 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
   .tabs{gap:6px}.tabs button{font-size:13px;padding:12px 11px}
   /* one phone at a time in the middle, its neighbours behind the arrows */
   .strip{--w:214px;--gap:18px;--rug:250px;margin-top:8px}
-  .row{width:auto;padding:24px calc(50% - var(--w)/2) 8px;scroll-padding:0}.shot{scroll-snap-align:center}
+  .row{width:auto;padding:24px calc(50% - var(--w)/2) 8px;scroll-snap-type:x mandatory}.shot{scroll-snap-align:center}
   .go{width:48px;height:48px;top:calc(24px + var(--w)*1.052 - 24px)}.go.back{inset-inline-start:12px}.go.on{inset-inline-end:12px}
   footer{padding-bottom:40px}footer .box{padding:28px 24px}
 }
 .cover :is(.hero .tabs,.langs){display:none}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#shine{position:absolute;left:0;top:0;z-index:-1;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.row.new .shot{animation:none}}
 </style>
 </head>
 <body>
@@ -129,6 +134,7 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
 </header>
 <section id="all" data-dir><div class="wrap"><h2 data-t="all"></h2><div class="tabs"></div></div><div class="strip"><div class="row" tabindex="0"></div><button class="go back"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button><button class="go on"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div></section>
 <footer data-dir><div class="wrap"><div class="box"><b data-t="built"></b><p data-t="how"></p></div></div></footer>
+<canvas id="shine" aria-hidden="true"></canvas>
 <div id="full" hidden>
   <div class="glass"></div>
   <div class="bar" data-dir><button class="x"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m3 3 10 10M13 3 3 13"/></svg></button><div aria-live="polite"><small></small><b></b></div><button class="btn next"><span></span><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div>
@@ -231,30 +237,42 @@ function who() {
   $('.next span').textContent = t().next;
 }
 function list() {
-  pills($('#all .tabs'), listed, (i) => { listed = i; at = 0; list(); });
+  pills($('#all .tabs'), listed, (i) => { listed = i; at = 0; list(); $('.row').classList.add('new'); });
   $('.row').replaceChildren(...SCREENS.filter((s) => s.role === PEOPLE[listed].role).map((s) => el('button', { className: 'shot', onclick: () => be(listed, s) },
     el('span', { className: 'ph' }, el('img', { src: `shots/${s.id}.webp`, alt: '', width: 390, height: 844, loading: 'lazy' })), el('b', { textContent: titleOf(s) }))));
+  $$('.shot').forEach((s, i) => s.style.setProperty('--i', i));
+  $('.row').classList.remove('new');
   turn(false);
 }
 
-/* ---- the arrows: from one phone to the next, then on to the next person */
-let at = 0; // the first phone in view
-const each = () => { const shot = $('.shot'); return shot.offsetWidth + parseFloat(getComputedStyle($('.row')).columnGap); };
-const seen = () => (wide.matches ? Number(getComputedStyle($('.strip')).getPropertyValue('--n')) : 1);
-const last = () => Math.max(0, $$('.shot').length - seen());
-function arrows() {
-  $('.go.back').disabled = at === 0 && listed === 0;
-  $('.go.on').disabled = at === last() && listed === PEOPLE.length - 1;
+/* ---- the arrows: from one phone to the next, round and round inside the chosen person */
+let at = 0, slide = 0;
+const each = () => $('.shot').offsetWidth + parseFloat(getComputedStyle($('.row')).columnGap);
+const mark = () => $$('.shot').forEach((s, i) => s.classList.toggle('now', i === at));
+/** Where the row stands when phone `at` is the one: in the middle, unless the row has no more to show. */
+function place() {
+  if (!wide.matches) return at * each();
+  const seen = Number(getComputedStyle($('.strip')).getPropertyValue('--n'));
+  return Math.min(Math.max(0, at - Math.floor((seen - 1) / 2)), Math.max(0, $$('.shot').length - seen)) * each();
 }
-function turn(smooth = !calm) {
-  at = Math.min(at, last());
-  $('.row').scrollTo({ left: at * each() * (lang === 'ar' ? -1 : 1), behavior: smooth ? 'smooth' : 'instant' });
-  arrows();
+function halt() { cancelAnimationFrame(slide); slide = 0; $('.row').style.scrollSnapType = ''; }
+function turn(smooth = true) {
+  const row = $('.row'), from = row.scrollLeft, to = place() * (lang === 'ar' ? -1 : 1), start = performance.now();
+  halt(); mark();
+  if (!smooth) { row.scrollLeft = to; return; }
+  row.style.scrollSnapType = 'none';
+  const glide = (now) => {
+    const x = Math.min(1, Math.max(0, now - start) / 750);
+    row.scrollLeft = from + (to - from) * (1 - (1 - x) ** 4);
+    if (x < 1) slide = requestAnimationFrame(glide); else halt();
+  };
+  slide = requestAnimationFrame(glide);
 }
-$('.go.on').onclick = () => { if (at < last()) { at += seen(); turn(); } else { listed++; at = 0; list(); } };
-$('.go.back').onclick = () => { if (at > 0) { at = Math.max(0, at - seen()); turn(); } else { listed--; at = Infinity; list(); } };
-let rest;
-$('.row').addEventListener('scroll', () => { clearTimeout(rest); rest = setTimeout(() => { at = Math.min(last(), Math.round(Math.abs($('.row').scrollLeft) / each())); arrows(); }, 150); });
+const move = (by) => { const n = $$('.shot').length; at = (at + by + n) % n; $('.row').classList.remove('new'); turn(); };
+$('.go.on').onclick = () => move(1);
+$('.go.back').onclick = () => move(-1);
+['touchstart', 'wheel'].forEach((e) => $('.row').addEventListener(e, () => { if (slide) halt(); }, { passive: true }));
+$('.row').addEventListener('scroll', () => { if (slide || wide.matches) return; at = Math.min($$('.shot').length - 1, Math.round(Math.abs($('.row').scrollLeft) / each())); mark(); });
 addEventListener('resize', () => turn(false));
 const say = (l) => { lang = l; words(); if (wide.matches) load(); };
 $$('[data-l]').forEach((b) => { b.onclick = () => say(b.dataset.l); });
@@ -289,8 +307,81 @@ $('.next').onclick = () => be((person + 1) % PEOPLE.length);
 $('.x').onclick = () => history.back();
 addEventListener('popstate', () => { if (open) shut(); });
 wide.addEventListener('change', () => { if (open) shut(); fit(); if (wide.matches) load(); });
+/* ---- the tiles shine: a light runs over them, they glow under the mouse, and small sparkles come and go */
+function shine() {
+  const canvas = $('#shine'), pen = canvas.getContext('2d'), TAU = Math.PI * 2;
+  let W, H, tile, dpr, glaze, spark, sparks = [], words, before = 0, cleared = [0, 0];
+  const mouse = { x: 0, y: 0, on: 0, want: 0 };
+  const sprite = (size, draw) => { const c = el('canvas', { width: Math.ceil(size * dpr), height: Math.ceil(size * dpr) }), p = c.getContext('2d'); p.scale(dpr, dpr); p.translate(size / 2, size / 2); draw(p); return c; };
+  const star = (p, r, points, deep) => { p.beginPath(); for (let i = 0; i < points * 2; i++) { const d = i % 2 ? r * deep : r, a = (i * Math.PI) / points; p.lineTo(d * Math.cos(a), d * Math.sin(a)); } p.closePath(); };
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 1.5); tile = wide.matches ? 96 : 65;
+    W = document.documentElement.clientWidth; H = document.body.offsetHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.width = `${W}px`; canvas.style.height = `${H}px`;
+    words = ['.words', '.langs'].map((s) => { const b = $(s).getBoundingClientRect(); return { l: b.left - 40, r: b.right + 10, t: b.top + scrollY - 35, b: b.bottom + scrollY + 20 }; });
+    glaze = sprite(tile + 4, (p) => {
+      const g = p.createLinearGradient(-tile / 2, -tile / 2, tile / 2, tile / 2);
+      g.addColorStop(0, 'rgba(226,255,243,.95)'); g.addColorStop(.42, 'rgba(120,226,184,.5)'); g.addColorStop(.6, 'rgba(120,226,184,.28)'); g.addColorStop(1, 'rgba(190,255,226,.6)');
+      star(p, tile / 2 - 1, 8, .7654); p.fillStyle = g; p.fill(); p.lineWidth = 1.5; p.strokeStyle = 'rgba(235,255,247,.8)'; p.stroke();
+      star(p, tile * .2, 8, .7654); p.fillStyle = 'rgba(15,61,46,.45)'; p.fill();
+    });
+    spark = sprite(64, (p) => {
+      const g = p.createRadialGradient(0, 0, 0, 0, 0, 22); g.addColorStop(0, 'rgba(230,255,200,.75)'); g.addColorStop(1, 'rgba(154,240,58,0)');
+      p.fillStyle = g; p.fillRect(-32, -32, 64, 64);
+      p.beginPath(); p.moveTo(0, -31); for (const [x, y] of [[31, 0], [0, 31], [-31, 0], [0, -31]]) p.quadraticCurveTo(0, 0, x, y); p.fillStyle = '#fff'; p.fill();
+    });
+  }
+  /** Every tile takes the light a little differently, like hand-cut ones. */
+  const own = (i, j) => { const n = Math.sin(i * 127.1 + j * 311.7) * 43758.5; return n - Math.floor(n); };
+  /** Softer behind the title and the languages, so they stay easy to read. */
+  const quiet = (x, y) => words.some((w) => x > w.l && x < w.r && y > w.t && y < w.b);
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (open || now - before < 15) return;
+    const lapse = Math.min(60, now - before); before = now;
+    const top = scrollY, h = innerHeight;
+    pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pen.clearRect(0, Math.min(top, cleared[0]) - 40, W, Math.max(top, cleared[1]) - Math.min(top, cleared[0]) + h + 80); cleared = [top, top];
+    mouse.on += (mouse.want - mouse.on) * .08;
+    const beam = -250 + ((now % 6500) / 4300) * (W + h * .55 + 500);
+    const light = (x, y) => { const d = x + (y - top) * .55 - beam; return Math.exp(-((d / 120) ** 2)) + .55 * Math.exp(-(((d + 260) / 50) ** 2)); };
+    for (let j = Math.floor(top / tile); j * tile < top + h; j++) {
+      for (let i = 0; i * tile < W; i++) {
+        const x = (i + .5) * tile, y = (j + .5) * tile, o = own(i, j);
+        let a = calm ? .85 * Math.max(0, Math.sin(now / 1500 + o * TAU)) ** 5 : light(x, y) * (.55 + .45 * o);
+        if (mouse.on > .02) a += mouse.on * .9 * Math.exp(-((x - mouse.x) ** 2 + (y - top - mouse.y) ** 2) / 26000);
+        if (quiet(x, y)) a *= .3;
+        if (a < .02) continue;
+        pen.globalAlpha = Math.min(1, a);
+        pen.drawImage(glaze, x - tile / 2 - 2, y - tile / 2 - 2, tile + 4, tile + 4);
+      }
+    }
+    // sparkles sit on the points of the tiles, more of them where the light passes
+    const want = Math.max(12, (W * h) / 34000);
+    if (sparks.length < want && Math.random() < lapse / 28) {
+      let best;
+      for (let k = 0; k < 5; k++) {
+        const a = Math.floor(Math.random() * 8) * (TAU / 8), x = (Math.floor(Math.random() * (W / tile)) + .5 + Math.cos(a) / 2) * tile, y = (Math.floor((top + Math.random() * h) / tile) + .5 + Math.sin(a) / 2) * tile;
+        if (quiet(x, y)) continue; const l = calm ? 0 : light(x, y); if (!best || l > best.l) best = { x, y, l };
+      }
+      if (best) sparks.push({ ...best, born: now, life: (calm ? 2200 : 900) + Math.random() * 1000, size: (wide.matches ? 26 : 20) + Math.random() * 30, spin: Math.random() - .5 });
+    }
+    sparks = sparks.filter((s) => now - s.born < s.life);
+    for (const s of sparks) {
+      const u = (now - s.born) / s.life, glow = Math.sin(u * Math.PI), z = calm ? s.size : s.size * (.35 + .65 * glow);
+      pen.globalAlpha = glow; pen.save(); pen.translate(s.x, s.y); if (!calm) pen.rotate(s.spin * u * 1.6);
+      pen.drawImage(spark, -z / 2, -z / 2, z, z); pen.restore();
+    }
+  }
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; mouse.want = 1; } });
+  document.documentElement.addEventListener('pointerleave', () => { mouse.want = 0; });
+  new ResizeObserver(size).observe(document.body);
+  size(); requestAnimationFrame(frame);
+}
+
 words();
 if (wide.matches) load();
+if (!cover) shine();
 </script>
 </body>
 </html>
