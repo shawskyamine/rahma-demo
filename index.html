@@ -61,8 +61,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .stop:hover i{scale:1.18}.stop[aria-pressed=true] i{background:var(--lime)}
 .desk .stop{translate:-50% 0;padding-top:var(--drop)}.desk .stop[aria-pressed=true] b{background:var(--lime);color:var(--deep);box-shadow:none}
 .rider{position:absolute;left:0;top:0;width:118px;pointer-events:none}
-.rider img{display:block;width:100%;height:auto}.rider img+img{position:absolute;left:0;top:0;visibility:hidden}
-.rider.go-on img{visibility:hidden}.rider.go-on img+img{visibility:visible}
+.rider img{display:block;width:100%;height:auto}
+/* he never stops: at a stop, the lines of the road run under him */
+@keyframes roll{to{stroke-dashoffset:32}}@keyframes lane{to{background-position-x:-20px}}
+.line{animation:roll .8s linear infinite}.road:has(.go-on) .line{animation-play-state:paused}
 .rider.west img{transform:scaleX(-1)}
 
 #all{padding:80px 0 56px}
@@ -106,7 +108,8 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
   .mob .ph{padding:0;border:0}
   .mob .road{position:relative;inset:auto;height:142px;margin-top:4px;direction:ltr}
   .lane{position:absolute;left:6px;right:6px;top:78px;height:32px;border-radius:16px;background:#0B2A21;box-shadow:0 0 0 3px #E2E6DF}
-  .lane::before{content:"";position:absolute;left:22px;right:22px;top:15px;height:3px;background:repeating-linear-gradient(90deg,var(--paper) 0 10px,transparent 10px 20px)}
+  .lane::before{content:"";position:absolute;left:22px;right:22px;top:15px;height:3px;background:linear-gradient(90deg,var(--paper) 50%,transparent 0) 0 0/20px 3px;animation:lane .6s linear infinite}
+  [dir=rtl] .lane::before{animation-direction:reverse}
   .mob .stop,.mob .rider{left:calc(28px + var(--k)*(100% - 56px)/3);translate:-50% 0}
   .mob .stop{top:94px;padding-top:26px;min-width:64px}
   .mob .stop i{width:30px;height:30px;margin:-15px;border-width:5px}
@@ -140,7 +143,7 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
   <div class="desk">
     <div class="shade"></div>
     <div class="stage">
-      <div class="road"><svg viewBox="0 0 1440 900" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M96 690C190 560 270 560 345 640S520 800 610 690S700 520 830 590" stroke="#E2E6DF" stroke-width="56"/><path d="M96 690C190 560 270 560 345 640S520 800 610 690S700 520 830 590" stroke="#0B2A21" stroke-width="48"/><path class="line" d="M96 690C190 560 270 560 345 640S520 800 610 690S700 520 830 590" stroke="#F7F5EF" stroke-width="4" stroke-dasharray="14 18" opacity=".85"/></svg><div class="stops"></div><div class="rider"><img src="scooter.webp" alt=""><img src="scooter-ride.webp" alt=""></div></div>
+      <div class="road"><svg viewBox="0 0 1440 900" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M96 690C190 560 270 560 345 640S520 800 610 690S700 520 830 590" stroke="#E2E6DF" stroke-width="56"/><path d="M96 690C190 560 270 560 345 640S520 800 610 690S700 520 830 590" stroke="#0B2A21" stroke-width="48"/><path class="line" d="M96 690C190 560 270 560 345 640S520 800 610 690S700 520 830 590" stroke="#F7F5EF" stroke-width="4" stroke-dasharray="14 18" opacity=".85"/></svg><div class="stops"></div><div class="rider"><img src="scooter.webp?2" alt=""></div></div>
       <svg class="door" viewBox="0 0 1440 900" aria-hidden="true"><pattern id="rug" patternUnits="userSpaceOnUse" x="852" y="20" width="360" height="228"><image href="rug.webp" width="360" height="228"/></pattern><path d="M813 2044V394C718 218 957 68 1080 10C1203 68 1442 218 1347 394V2044Z" fill="#9AF03A"/><path d="M827 2044V394C732 218 957 82 1080 28C1203 82 1428 218 1333 394V2044Z" fill="#0F3D2E"/><path d="M839 2044V394C744 218 957 94 1080 44C1203 94 1416 218 1321 394V2044Z" fill="url(#rug)"/></svg>
       <img class="logo" src="logo.png" alt="Rahma Delivery, humanitarian aid" width="1145" height="486">
       <div class="words" data-dir><h1 data-t="title"></h1><p data-t="intro"></p></div>
@@ -152,7 +155,7 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
   <div class="mob">
     <div class="stage"><svg class="door" viewBox="0 0 390 650" aria-hidden="true"><pattern id="rug2" patternUnits="userSpaceOnUse" x="58.2" y="82" width="216" height="136.8"><image href="rug.webp" width="216" height="136.8"/></pattern><path d="M45 1496V284C-6 189 129 102 195 69C261 102 396 189 345 284V1496Z" fill="#9AF03A"/><path d="M56 1496V284C5 189 129 113 195 84C261 113 385 189 334 284V1496Z" fill="#0F3D2E"/><path d="M66 1496V284C15 189 129 123 195 96C261 123 375 189 324 284V1496Z" fill="url(#rug2)"/></svg><button class="ph" id="try"><img src="shots/donor-home.webp" alt="" width="390" height="844"></button></div>
     <div class="top"><img src="logo.png" alt="Rahma Delivery, humanitarian aid" width="1145" height="486"><select aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option></select></div>
-    <div class="sheet" data-dir><h1 data-t="title"></h1><div class="road"><div class="lane"></div><div class="stops"></div><div class="rider"><img src="scooter.webp" alt=""><img src="scooter-ride.webp" alt=""></div></div></div>
+    <div class="sheet" data-dir><h1 data-t="title"></h1><div class="road"><div class="lane"></div><div class="stops"></div><div class="rider"><img src="scooter.webp?2" alt=""></div></div></div>
   </div>
 </header>
 <section id="all" data-dir><div class="wrap"><h2 data-t="all"></h2><div class="tabs"></div></div><div class="strip"><div class="row" tabindex="0"></div><button class="go back"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button><button class="go on"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div></section>
