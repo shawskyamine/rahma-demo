@@ -319,7 +319,7 @@ function shine() {
     W = document.documentElement.clientWidth; H = document.body.offsetHeight;
     canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.width = `${W}px`; canvas.style.height = `${H}px`;
 const d = $(wide.matches ? '.live' : '.mob .ph').getBoundingClientRect(), side = d.width * .3; door = { l: d.left - side, r: d.right + side, t: d.top + scrollY - 20, b: d.bottom + scrollY + 60 };
-    words = (wide.matches ? ['.words', '.langs'] : ['.sheet']).map((s) => { const b = $(s).getBoundingClientRect(); return { l: b.left - 40, r: b.right + 10, t: b.top + scrollY - 35, b: b.bottom + scrollY + 20 }; });
+    words = (wide.matches ? ['.logo', '.words', '.langs'] : ['.sheet']).map((s) => { const b = $(s).getBoundingClientRect(); return { l: b.left - 40, r: b.right + 10, t: b.top + scrollY - 35, b: b.bottom + scrollY + 20 }; });
     glaze = sprite(tile + 4, (p) => {
       const g = p.createLinearGradient(-tile / 2, -tile / 2, tile / 2, tile / 2);
       g.addColorStop(0, 'rgba(226,255,243,.95)'); g.addColorStop(.42, 'rgba(120,226,184,.5)'); g.addColorStop(.6, 'rgba(120,226,184,.28)'); g.addColorStop(1, 'rgba(190,255,226,.6)');
@@ -336,10 +336,12 @@ const d = $(wide.matches ? '.live' : '.mob .ph').getBoundingClientRect(), side =
   const own = (i, j) => { const n = Math.sin(i * 127.1 + j * 311.7) * 43758.5; return n - Math.floor(n); };
   /** Softer behind the title and the languages, so they stay easy to read. */
   const quiet = (x, y) => words.some((w) => x > w.l && x < w.r && y > w.t && y < w.b);
-  function frame(now) {
+  /** Its own clock: it stops with the page, so everything goes on where it was after a visit to another tab. */
+  let now = 2500;
+  function frame(time) {
     requestAnimationFrame(frame);
-    if (open || now - before < 15) return;
-    const lapse = Math.min(60, now - before); before = now;
+    if (open || time - before < 15) return;
+    const lapse = Math.min(34, time - before); before = time; now += lapse;
     const top = scrollY, h = innerHeight;
     pen.setTransform(dpr, 0, 0, dpr, 0, 0);
     pen.clearRect(0, Math.min(top, cleared[0]) - 40, W, Math.max(top, cleared[1]) - Math.min(top, cleared[0]) + h + 80); cleared = [top, top];
@@ -358,19 +360,20 @@ const d = $(wide.matches ? '.live' : '.mob .ph').getBoundingClientRect(), side =
       }
     }
     // sparkles sit on the points of the tiles, more of them where the light passes
-    const want = Math.max(5, (W * h) / 110000);
-    if (sparks.length < want && Math.random() < lapse / 200) {
+    const want = Math.max(8, (W * h) / 62000), first = !sparks.length;
+    sparks = sparks.filter((s) => now - s.born < s.life && s.y > top - 60 && s.y < top + h + 60);
+    for (let n = first ? want : Math.random() < (lapse / 90) * (1 - sparks.length / want) * 2 ? 1 : 0; n > 0; n--) {
       let best;
       for (let k = 0; k < 8 && !(best && k > 3); k++) {
         const a = Math.floor(Math.random() * 8) * (TAU / 8), x = (Math.floor(Math.random() * (W / tile)) + .5 + Math.cos(a) / 2) * tile, y = (Math.floor((top + Math.random() * h) / tile) + .5 + Math.sin(a) / 2) * tile;
         if (quiet(x, y) || (x > door.l && x < door.r && y > door.t && y < door.b)) continue; const l = calm || sparks.length % 2 ? 0 : light(x, y); if (!best || l > best.l) best = { x, y, l };
       }
-      if (best) sparks.push({ ...best, born: now, life: (calm ? 2600 : 1600) + Math.random() * 1200, size: (wide.matches ? 17 : 14) + Math.random() * 16, spin: Math.random() - .5 });
+      const life = (calm ? 2800 : 2000) + Math.random() * 1400;
+      if (best) sparks.push({ ...best, life, born: now - (first ? Math.random() * life * .8 : 0), size: (wide.matches ? 24 : 19) + Math.random() * 20, spin: Math.random() - .5 });
     }
-    sparks = sparks.filter((s) => now - s.born < s.life);
     for (const s of sparks) {
-      const u = (now - s.born) / s.life, glow = Math.sin(u * Math.PI), z = calm ? s.size : s.size * (.35 + .65 * glow);
-      pen.globalAlpha = glow * .85; pen.save(); pen.translate(s.x, s.y); if (!calm) pen.rotate(s.spin * u * 1.6);
+      const u = (now - s.born) / s.life, glow = Math.sin(u * Math.PI) ** .7, z = calm ? s.size : s.size * (.35 + .65 * glow);
+      pen.globalAlpha = glow; pen.save(); pen.translate(s.x, s.y); if (!calm) pen.rotate(s.spin * u * 1.6);
       pen.drawImage(spark, -z / 2, -z / 2, z, z); pen.restore();
     }
   }
