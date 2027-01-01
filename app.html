@@ -19,6 +19,8 @@ body{background:#173F35;overflow:hidden;-webkit-tap-highlight-color:transparent}
 .tabs{display:flex;flex-direction:column;flex:1;min-height:0}
 .in{animation:in .26s cubic-bezier(.2,.8,.2,1)}
 [dir=rtl] .in{animation-name:in-rtl}
+[dir=rtl] input{line-height:1.9!important}
+[dir=rtl] input::placeholder{padding-bottom:.4em}
 .up{animation:up .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{transform:translateX(100%)}}
 @keyframes in-rtl{from{transform:translateX(-100%)}}
