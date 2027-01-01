@@ -156,7 +156,7 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
   </div>
   <!-- phone -->
   <div class="mob">
-    <div class="stage"><svg class="door" viewBox="0 0 390 650" aria-hidden="true"><pattern id="rug2" patternUnits="userSpaceOnUse" x="58.2" y="82" width="216" height="136.8"><image href="rug.webp" width="216" height="136.8"/></pattern><path d="M45 1496V284C-6 189 129 102 195 69C261 102 396 189 345 284V1496Z" fill="#9AF03A"/><path d="M56 1496V284C5 189 129 113 195 84C261 113 385 189 334 284V1496Z" fill="#0F3D2E"/><path d="M66 1496V284C15 189 129 123 195 96C261 123 375 189 324 284V1496Z" fill="url(#rug2)"/></svg><button class="ph" id="try"><img src="shots/donor-home.webp" alt="" width="390" height="844"></button></div>
+    <div class="stage"><svg class="door" viewBox="0 0 390 650" aria-hidden="true"><pattern id="rug2" patternUnits="userSpaceOnUse" x="58.2" y="82" width="216" height="136.8"><image href="rug.webp" width="216" height="136.8"/></pattern><path d="M45 1496V284C-6 189 129 102 195 69C261 102 396 189 345 284V1496Z" fill="#9AF03A"/><path d="M56 1496V284C5 189 129 113 195 84C261 113 385 189 334 284V1496Z" fill="#0F3D2E"/><path d="M66 1496V284C15 189 129 123 195 96C261 123 375 189 324 284V1496Z" fill="url(#rug2)"/></svg><button class="ph" id="try"><img alt="" width="390" height="844"></button></div>
     <div class="top"><img src="logo.png?v=2" alt="Rahma Delivery, humanitarian aid" width="1122" height="371"><select aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option></select></div>
     <div class="sheet" data-dir><h1 data-t="title"></h1><div class="road"><div class="lane"></div><div class="stops"></div><div class="rider"><img src="scooter.webp?2" alt=""></div></div></div>
   </div>
@@ -213,7 +213,7 @@ const TEXT = {
   },
   fr: {
     title: 'L’aide alimentaire, du donateur à la porte', intro: 'C’est la vraie application, avec des personnes inventées. Choisissez un arrêt sur la route.', begin: 'Essayer l’application', all: 'Tous les écrans', close: 'Retour à la page', prev: 'Précédent', next: 'Suite', well: 'C’est fait, bravo',
-    contact: 'Me contacter', built: 'Comment c’est fait', how: 'React Native et Expo pour l’application, des microservices Spring Boot pour le serveur, et un service Python pour l’IA : scan des produits, prévisions de stock, meilleur ordre de livraison. En français, anglais et arabe.',
+    contact: 'Contactez-moi', built: 'Comment c’est fait', how: 'React Native et Expo pour l’application, des microservices Spring Boot pour le serveur, et un service Python pour l’IA : scan des produits, prévisions de stock, meilleur ordre de livraison. En français, anglais et arabe.',
     roles: ['Donateur', 'Association', 'Bénévole', 'Famille'],
     steps: [['Touchez Donner', 'Remplissez le panier', 'Publiez-le'], ['Ouvrez Matchs', 'Regardez le meilleur', 'Approuvez-le'], ['Touchez GO', 'Glissez pour accepter la livraison', 'Récupérez-la, puis Preuve de livraison', 'Ajoutez une photo et 6 chiffres'], ['Touchez Suivre sur la carte', 'Glissez, touchez Afficher mon code']],
   },
@@ -232,11 +232,13 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wide = matchMedia('(min-width:981px)');
 document.body.classList.toggle('cover', cover);
 
-const asked = navigator.language?.slice(0, 2);
+const kept = { get: () => { try { return localStorage.getItem('language'); } catch { return null; } }, set: (l) => { try { localStorage.setItem('language', l); } catch { /* private window */ } } };
+const asked = kept.get() ?? navigator.language?.slice(0, 2);
 let lang = TEXT[asked] && !cover ? asked : 'en';
 let person = 0, listed = 0, step = 0, shown = SCREENS.find((s) => s.id === PEOPLE[0].first), open = false;
 const t = () => TEXT[lang];
 const titleOf = (s) => (lang === 'en' ? s.title : s[lang]);
+const shot = (id) => `shots/${lang}/${id}.webp`;
 const full = $('#full');
 const glass = () => $('.glass', wide.matches ? $('.live') : full);
 
@@ -253,7 +255,7 @@ addEventListener('resize', fit);
 /* ---- words */
 const pills = (box, on, pick) => box.replaceChildren(...t().roles.map((r, i) => { const b = el('button', { textContent: r, onclick: () => pick(i) }); b.setAttribute('aria-pressed', i === on); return b; }));
 function words() {
-  document.documentElement.lang = lang;
+  document.documentElement.lang = lang; document.title = `Rahma · ${t().title}`;
   $$('[data-dir]').forEach((e) => { e.dir = lang === 'ar' ? 'rtl' : 'ltr'; });
   $$('[data-t]').forEach((e) => { e.textContent = t()[e.dataset.t]; });
   $$('[data-l]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === lang));
@@ -264,7 +266,7 @@ function words() {
   who(); list(); fit();
 }
 function who() {
-  $('#try img').src = `shots/${PEOPLE[person].first}.webp`;
+  $('#try img').src = shot(PEOPLE[person].first);
   stops(); ride();
   const steps = t().steps[person];
   $('.bar small').textContent = t().roles[person];
@@ -274,7 +276,7 @@ function who() {
 function list() {
   pills($('#all .tabs'), listed, (i) => { listed = i; at = 0; list(); $('.row').classList.add('new'); });
   $('.row').replaceChildren(...SCREENS.filter((s) => s.role === PEOPLE[listed].role).map((s) => el('button', { className: 'shot', onclick: () => be(listed, s) },
-    el('span', { className: 'ph' }, el('img', { src: `shots/${s.id}.webp`, alt: '', width: 390, height: 844, loading: 'lazy' })), el('b', { textContent: titleOf(s) }))));
+    el('span', { className: 'ph' }, el('img', { src: shot(s.id), alt: '', width: 390, height: 844, loading: 'lazy' })), el('b', { textContent: titleOf(s) }))));
   $$('.shot').forEach((s, i) => s.style.setProperty('--i', i));
   $('.row').classList.remove('new');
   turn(false);
@@ -360,7 +362,7 @@ $('.go.back').onclick = () => move(-1);
 ['touchstart', 'wheel'].forEach((e) => $('.row').addEventListener(e, () => { if (slide) halt(); }, { passive: true }));
 $('.row').addEventListener('scroll', () => { if (slide || wide.matches) return; at = Math.min($$('.shot').length - 1, Math.round(Math.abs($('.row').scrollLeft) / each())); mark(); });
 addEventListener('resize', () => turn(false));
-const say = (l) => { lang = l; words(); if (wide.matches) load(); };
+const say = (l) => { lang = l; kept.set(l); words(); if (wide.matches) load(); };
 $$('[data-l]').forEach((b) => { b.onclick = () => say(b.dataset.l); });
 $('select').onchange = (e) => say(e.target.value);
 
@@ -369,7 +371,7 @@ $('select').onchange = (e) => say(e.target.value);
 function load() {
   const box = glass();
   $$('.glass').forEach((g) => { g.classList.remove('up'); g.replaceChildren(); });
-  box.append(el('img', { src: `shots/${shown.id}.webp`, alt: '' }));
+  box.append(el('img', { src: shot(shown.id), alt: '' }));
   if (!cover) box.append(el('iframe', { title: titleOf(shown), src: `app.html?role=${shown.role}&l=${lang}${shown.q}${wide.matches ? '' : '&frame=0'}` }));
 }
 function be(i, screen) {
@@ -384,6 +386,7 @@ function shut() { open = false; full.hidden = true; document.body.style.overflow
 addEventListener('message', (e) => {
   const box = glass(), frame = $('iframe', box);
   if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow || !e.data?.rahma) return;
+  if (e.data.rahma === 'language') { if (TEXT[e.data.value] && e.data.value !== lang) { lang = e.data.value; kept.set(lang); words(); } return; }
   if (!box.classList.contains('up')) setTimeout(() => box.classList.add('up'), 350);
   const i = PEOPLE[person].did.findLastIndex((did) => did(e.data.rahma, e.data.value));
   if (i >= step) { step = i + 1; who(); }
