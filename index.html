@@ -90,8 +90,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .go.back svg{transform:scaleX(-1)}[dir=rtl] .go.on svg{transform:scaleX(-1)}[dir=rtl] .go.back svg{transform:none}
 @media (max-width:1240px){.strip{--n:4}}
 footer{padding:0 0 64px}
-footer .box{background:var(--deep);border-radius:32px;padding:40px}
+footer .box{background:var(--deep);border-radius:32px;padding:40px;display:flex;justify-content:space-between;gap:32px 72px}
 footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10px}
+.contact{flex:none}
+.contact a{display:flex;width:fit-content;align-items:center;gap:12px;min-height:44px;color:#fff;text-decoration:none}.contact b+a{margin-top:6px}
+.contact svg{flex:none;color:var(--lime)}.contact a:hover span,.contact a:focus-visible span{text-decoration:underline;text-underline-offset:4px}
 
 .mob,#full{display:none}
 @media (max-width:980px){
@@ -130,7 +133,7 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
   .strip{--w:214px;--gap:18px;--rug:250px;margin-top:8px}
   .row{width:auto;padding:24px calc(50% - var(--w)/2) 8px;scroll-snap-type:x mandatory}.shot{scroll-snap-align:center}
   .go{width:48px;height:48px;top:calc(24px + var(--w)*1.052 - 24px)}.go.back{inset-inline-start:12px}.go.on{inset-inline-end:12px}
-  footer{padding-bottom:40px}footer .box{padding:28px 24px}
+  footer{padding-bottom:40px}footer .box{padding:28px 24px;flex-direction:column}
 }
 .cover .langs{display:none}
 #shine{position:absolute;left:0;top:0;z-index:-1;pointer-events:none}
@@ -159,7 +162,7 @@ footer b{font-size:24px}footer p{color:var(--soft);max-width:46em;margin-top:10p
   </div>
 </header>
 <section id="all" data-dir><div class="wrap"><h2 data-t="all"></h2><div class="tabs"></div></div><div class="strip"><div class="row" tabindex="0"></div><button class="go back"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button><button class="go on"><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button></div></section>
-<footer data-dir><div class="wrap"><div class="box"><b data-t="built"></b><p data-t="how"></p></div></div></footer>
+<footer data-dir><div class="wrap"><div class="box"><div><b data-t="built"></b><p data-t="how"></p></div><div class="contact"><b data-t="contact"></b><a href="mailto:amineouhmidou2@gmail.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span dir="ltr">amineouhmidou2@gmail.com</span></a><a href="https://www.linkedin.com/in/amine-ouhmidou/" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13M7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0"/></svg><span>LinkedIn</span></a></div></div></div></footer>
 <canvas id="shine" aria-hidden="true"></canvas>
 <div id="full" hidden>
   <div class="glass"></div>
@@ -204,21 +207,21 @@ const PEOPLE = [
 const TEXT = {
   en: {
     title: 'Food aid, from the donor to the door', intro: 'It’s the real app, with invented people. Pick a stop on the road.', begin: 'Try the app', all: 'Every screen', close: 'Back to the page', prev: 'Previous', next: 'Next', well: 'Done, well done',
-    built: 'How it is built', how: 'React Native and Expo for the app, Spring Boot microservices for the backend, and a Python service for the AI: product scan, stock forecasts, best order for deliveries. In English, French and Arabic.',
+    contact: 'Contact me', built: 'How it is built', how: 'React Native and Expo for the app, Spring Boot microservices for the backend, and a Python service for the AI: product scan, stock forecasts, best order for deliveries. In English, French and Arabic.',
     roles: ['Donor', 'Association', 'Volunteer', 'Family'],
     steps: [['Tap Donate', 'Fill the family’s basket', 'Publish it'], ['Open Matches', 'Look at the best match', 'Approve it'], ['Tap GO', 'Slide to accept the delivery', 'Pick it up, then Proof of delivery', 'Add a photo and any 6 digits'], ['Tap Follow on map', 'Slide up, tap Show my code']],
   },
   fr: {
     title: 'L’aide alimentaire, du donateur à la porte', intro: 'C’est la vraie application, avec des personnes inventées. Choisissez un arrêt sur la route.', begin: 'Essayer l’application', all: 'Tous les écrans', close: 'Retour à la page', prev: 'Précédent', next: 'Suite', well: 'C’est fait, bravo',
-    built: 'Comment c’est fait', how: 'React Native et Expo pour l’application, des microservices Spring Boot pour le serveur, et un service Python pour l’IA : scan des produits, prévisions de stock, meilleur ordre de livraison. En français, anglais et arabe.',
+    contact: 'Me contacter', built: 'Comment c’est fait', how: 'React Native et Expo pour l’application, des microservices Spring Boot pour le serveur, et un service Python pour l’IA : scan des produits, prévisions de stock, meilleur ordre de livraison. En français, anglais et arabe.',
     roles: ['Donateur', 'Association', 'Bénévole', 'Famille'],
     steps: [['Touchez Donner', 'Remplissez le panier', 'Publiez-le'], ['Ouvrez Matchs', 'Regardez le meilleur', 'Approuvez-le'], ['Touchez GO', 'Glissez pour accepter la livraison', 'Récupérez-la, puis Preuve de livraison', 'Ajoutez une photo et 6 chiffres'], ['Touchez Suivre sur la carte', 'Glissez, touchez Afficher mon code']],
   },
   ar: {
     title: 'المساعدة الغذائية، من المتبرع إلى باب الأسرة', intro: 'هذا هو التطبيق الحقيقي، بأشخاص من نسج الخيال. اختر محطة على الطريق.', begin: 'جرّب التطبيق', all: 'كل الشاشات', close: 'العودة إلى الصفحة', prev: 'السابق', next: 'التالي', well: 'تم، أحسنت',
-    built: 'كيف بُني التطبيق', how: 'React Native وExpo للتطبيق، وخدمات Spring Boot للخادم، وخدمة Python للذكاء الاصطناعي: التعرف على المنتجات وتوقع المخزون وأفضل ترتيب للتوصيل. بالعربية والفرنسية والإنجليزية.',
+    contact: 'تواصل معي', built: 'كيف بُني التطبيق', how: 'React Native وExpo للتطبيق، وخدمات Spring Boot للخادم، وخدمة Python للذكاء الاصطناعي: التعرف على المنتجات وتوقع المخزون وأفضل ترتيب للتوصيل. بالعربية والفرنسية والإنجليزية.',
     roles: ['متبرع', 'جمعية', 'متطوع', 'أسرة'],
-    steps: [['اضغط على تبرع', 'املأ قفة الأسرة', 'انشرها'], ['افتح المطابقات', 'اطلع على أفضل مطابقة', 'وافق عليها'], ['اضغط على GO', 'اسحب لقبول التوصيلة', 'استلمها ثم إثبات التسليم', 'أضف صورة وأي 6 أرقام'], ['اضغط على تابع على الخريطة', 'اسحب للأعلى ثم إظهار رمزي']],
+    steps: [['اضغط على تبرع', 'املأ قفة الأسرة', 'انشرها'], ['افتح المطابقات', 'اطلع على أفضل مطابقة', 'وافق عليها'], ['اضغط على انطلق', 'اسحب لقبول التوصيلة', 'استلمها ثم إثبات التسليم', 'أضف صورة وأي 6 أرقام'], ['اضغط على تابع على الخريطة', 'اسحب للأعلى ثم إظهار رمزي']],
   },
 };
 const $ = (s, from = document) => from.querySelector(s);
